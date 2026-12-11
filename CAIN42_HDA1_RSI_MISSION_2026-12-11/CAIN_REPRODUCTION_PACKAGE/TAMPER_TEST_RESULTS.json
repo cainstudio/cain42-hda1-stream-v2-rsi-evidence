@@ -1,0 +1,45 @@
+{
+  "schema": "cain42.tamper_tests.v1",
+  "generated_at": "2026-12-11T23:25:33Z",
+  "all_caught": true,
+  "caught_count": 6,
+  "total_count": 6,
+  "tests": [
+    {
+      "id": "T1",
+      "description": "Flip 1 byte in RFC-3161-timestamped RSI preregistration JSON",
+      "verifier_rc": 1,
+      "tamper_detected": true
+    },
+    {
+      "id": "T2",
+      "description": "Tamper single raw seed solve rate in Stream V2 comparisons",
+      "verifier_rc": 1,
+      "tamper_detected": true
+    },
+    {
+      "id": "T3",
+      "description": "Inject false_positive=1 in raw row while summary claims 0",
+      "verifier_rc": 1,
+      "tamper_detected": true
+    },
+    {
+      "id": "T4",
+      "description": "Forge RSI-SO-1 verdict string against raw-row decision rule",
+      "verifier_rc": 1,
+      "tamper_detected": true
+    },
+    {
+      "id": "T5",
+      "description": "Delete RFC-3161 .tsr timestamp file (fail-closed test)",
+      "verifier_rc": 1,
+      "tamper_detected": true
+    },
+    {
+      "id": "T6",
+      "description": "Corrupt SHA-256 hash in SHA256SUMS.txt manifest",
+      "verifier_rc": 1,
+      "tamper_detected": true
+    }
+  ]
+}

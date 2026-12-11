@@ -1,0 +1,1856 @@
+{
+  "schema": "cain42.capability_frontier.v1",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "wall_seconds": 248.86,
+  "total_ksr81r_tasks": 40,
+  "space_reachability_all40": {
+    "S0": 0,
+    "S1": 28,
+    "S2_lib": 37,
+    "S2_any1": 37,
+    "S2_any12": 39,
+    "S3_comp": 40
+  },
+  "space_reachability_train30": {
+    "S1": 22,
+    "S2_lib": 27,
+    "S2_any1": 27,
+    "S2_any12": 29,
+    "S3_comp": 30
+  },
+  "space_reachability_transfer10": {
+    "S1": 6,
+    "S2_lib": 10,
+    "S2_any1": 10,
+    "S2_any12": 10,
+    "S3_comp": 10
+  },
+  "category_counts_ksr81r_40": {
+    "SOLVED_RELIABLY_HUMAN": 26,
+    "A_SEARCH_FAILURE": 11,
+    "B_MISSING_PRIMITIVE": 2,
+    "C_ARCHITECTURE_DEPTH": 1,
+    "D_OUTSIDE_PROGRAM_SPACE": 0
+  },
+  "empirical_mean_solve_train30": {
+    "HUMAN_M3": 0.8083,
+    "HUMAN_M6": 0.8083,
+    "AI_SG_M6": 0.8833
+  },
+  "empirical_mean_solve_transfer10": {
+    "HUMAN_M3": 0.75,
+    "HUMAN_M6": 0.75,
+    "AI_SG_M6": 0.8875
+  },
+  "tasks": [
+    {
+      "task_id": "alg_sum_all",
+      "domain": "algebraic",
+      "tier": 1,
+      "out_type": "int",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "add",
+          "args": [
+            "acc",
+            "x"
+          ]
+        },
+        "emit": "last",
+        "family_tag": "accum",
+        "step_tag": "add"
+      }
+    },
+    {
+      "task_id": "alg_horner_poly",
+      "domain": "algebraic",
+      "tier": 1,
+      "out_type": "int",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "mod",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    "acc",
+                    "p"
+                  ]
+                },
+                "x"
+              ]
+            },
+            997
+          ]
+        },
+        "emit": "last",
+        "family_tag": "poly",
+        "step_tag": "horner_997"
+      }
+    },
+    {
+      "task_id": "alg_alt_sum",
+      "domain": "algebraic",
+      "tier": 1,
+      "out_type": "int",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "if_even_idx",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                "acc",
+                "x"
+              ]
+            },
+            {
+              "op": "sub",
+              "args": [
+                "acc",
+                "x"
+              ]
+            }
+          ]
+        },
+        "emit": "last",
+        "family_tag": "poly",
+        "step_tag": "alt_sum"
+      }
+    },
+    {
+      "task_id": "alg_weighted_sum",
+      "domain": "algebraic",
+      "tier": 2,
+      "out_type": "int",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "add",
+          "args": [
+            "acc",
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    "idx",
+                    1
+                  ]
+                },
+                "x"
+              ]
+            }
+          ]
+        },
+        "emit": "last",
+        "family_tag": "poly",
+        "step_tag": "weighted_idx"
+      }
+    },
+    {
+      "task_id": "alg_mod_prod",
+      "domain": "algebraic",
+      "tier": 2,
+      "out_type": "int",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_1",
+        "step_ast": {
+          "op": "mod",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                "acc",
+                {
+                  "op": "add",
+                  "args": [
+                    "x",
+                    "p"
+                  ]
+                }
+              ]
+            },
+            97
+          ]
+        },
+        "emit": "last",
+        "family_tag": "poly",
+        "step_tag": "mod_prod_97"
+      }
+    },
+    {
+      "task_id": "alg_prefix_poly",
+      "domain": "algebraic",
+      "tier": 2,
+      "out_type": "list",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "mod",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    "acc",
+                    "p"
+                  ]
+                },
+                "x"
+              ]
+            },
+            997
+          ]
+        },
+        "emit": "vec",
+        "family_tag": "poly",
+        "step_tag": "horner_997"
+      }
+    },
+    {
+      "task_id": "alg_sum_sq_diff",
+      "domain": "algebraic",
+      "tier": 3,
+      "out_type": "int",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "if_pos_idx",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                "acc",
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        "x",
+                        "prev_x"
+                      ]
+                    },
+                    {
+                      "op": "sub",
+                      "args": [
+                        "x",
+                        "prev_x"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "acc"
+          ]
+        },
+        "emit": "last",
+        "family_tag": "poly",
+        "step_tag": "sq_diff_sum"
+      }
+    },
+    {
+      "task_id": "alg_prefix_shifted_max",
+      "domain": "algebraic",
+      "tier": 3,
+      "out_type": "int",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "add",
+          "args": [
+            "acc",
+            {
+              "op": "sub",
+              "args": [
+                "x",
+                "p"
+              ]
+            }
+          ]
+        },
+        "emit": "max_vec",
+        "family_tag": "accum",
+        "step_tag": "add_p"
+      }
+    },
+    {
+      "task_id": "alg_poly_drawdown",
+      "domain": "algebraic",
+      "tier": 4,
+      "out_type": "int",
+      "reachable_S1": false,
+      "reachable_S2_lib": false,
+      "reachable_S2_any1": false,
+      "reachable_S2_any12": false,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 0.0,
+      "empirical_HUMAN_M6": 0.0,
+      "empirical_AI_SG_M6": 0.0,
+      "frontier_category": "C_ARCHITECTURE_DEPTH",
+      "why_unreachable_or_limited": "Requires depth-3 composition (e.g. horner_97_vec -> running_max -> emit_max_z_minus_x) or a promoted 2-stage drawdown primitive; unreachable in depth-2 TWO_STAGE_COMP.",
+      "missing_primitive_or_mechanism": "horner_97_vec + reusable_max_drawdown (depth-3 composition)",
+      "minimal_space": "S3_comp",
+      "witness_program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "mod",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      "acc",
+                      "p"
+                    ]
+                  },
+                  "x"
+                ]
+              },
+              97
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "poly",
+          "step_tag": "horner_97"
+        },
+        "combiner": "pipe_direct",
+        "stage2": {
+          "kind": "TWO_STAGE_COMP",
+          "stage1": {
+            "kind": "SEQ_SCAN",
+            "init": "first_x",
+            "step_ast": {
+              "op": "max",
+              "args": [
+                "acc",
+                "x"
+              ]
+            },
+            "emit": "vec",
+            "family_tag": "accum",
+            "step_tag": "max"
+          },
+          "combiner": "emit_max_z_minus_x"
+        }
+      }
+    },
+    {
+      "task_id": "alg_clipped_rec_sum",
+      "domain": "algebraic",
+      "tier": 4,
+      "out_type": "int",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 0.625,
+      "empirical_HUMAN_M6": 0.625,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "A_SEARCH_FAILURE",
+      "why_unreachable_or_limited": "Representable in S1 or S2_lib, yet HUMAN_M6 fails on some/all seeds due to 500-candidate cap, 280 two-stage sample cap, or library-order curriculum gap.",
+      "missing_primitive_or_mechanism": "none (search/stream/curriculum bottleneck)",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    "acc",
+                    "x"
+                  ]
+                },
+                "p"
+              ]
+            }
+          ]
+        },
+        "emit": "sum_vec",
+        "family_tag": "cond_run",
+        "step_tag": "cusum_p"
+      }
+    },
+    {
+      "task_id": "grp_bfs_dist",
+      "domain": "graph",
+      "tier": 1,
+      "out_type": "list",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "FIXPOINT_ITER",
+        "init": "src_0_else_99",
+        "agg": "nbr_min",
+        "relax": "min_self_agg_plus1",
+        "emit": "vec"
+      }
+    },
+    {
+      "task_id": "grp_reachable_mask",
+      "domain": "graph",
+      "tier": 1,
+      "out_type": "list",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "FIXPOINT_ITER",
+        "init": "src_1_else_0",
+        "agg": "nbr_max",
+        "relax": "max_self_agg",
+        "emit": "vec"
+      }
+    },
+    {
+      "task_id": "grp_cc_min_id",
+      "domain": "graph",
+      "tier": 1,
+      "out_type": "list",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "FIXPOINT_ITER",
+        "init": "node_idx",
+        "agg": "nbr_min",
+        "relax": "min_self_agg",
+        "emit": "vec"
+      }
+    },
+    {
+      "task_id": "grp_cc_max_val",
+      "domain": "graph",
+      "tier": 2,
+      "out_type": "list",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "FIXPOINT_ITER",
+        "init": "node_val",
+        "agg": "nbr_max",
+        "relax": "max_self_agg",
+        "emit": "vec"
+      }
+    },
+    {
+      "task_id": "grp_eccentricity_src",
+      "domain": "graph",
+      "tier": 2,
+      "out_type": "int",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "FIXPOINT_ITER",
+        "init": "src_0_else_99",
+        "agg": "nbr_min",
+        "relax": "min_self_agg_plus1",
+        "emit": "max_finite"
+      }
+    },
+    {
+      "task_id": "grp_reachable_count",
+      "domain": "graph",
+      "tier": 2,
+      "out_type": "int",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "FIXPOINT_ITER",
+        "init": "src_1_else_0",
+        "agg": "nbr_max",
+        "relax": "max_self_agg",
+        "emit": "sum_vec"
+      }
+    },
+    {
+      "task_id": "grp_reachable_val_sum",
+      "domain": "graph",
+      "tier": 3,
+      "out_type": "int",
+      "reachable_S1": false,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 0.75,
+      "empirical_HUMAN_M6": 0.75,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "A_SEARCH_FAILURE",
+      "why_unreachable_or_limited": "Representable in S1 or S2_lib, yet HUMAN_M6 fails on some/all seeds due to 500-candidate cap, 280 two-stage sample cap, or library-order curriculum gap.",
+      "missing_primitive_or_mechanism": "none (search/stream/curriculum bottleneck)",
+      "minimal_space": "S2_lib",
+      "witness_program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "FIXPOINT_ITER",
+          "init": "src_1_else_0",
+          "agg": "nbr_max",
+          "relax": "max_self_agg",
+          "emit": "vec"
+        },
+        "combiner": "emit_mask_sum_vals"
+      }
+    },
+    {
+      "task_id": "grp_dist_weighted_val",
+      "domain": "graph",
+      "tier": 3,
+      "out_type": "int",
+      "reachable_S1": false,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 0.75,
+      "empirical_HUMAN_M6": 0.75,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "A_SEARCH_FAILURE",
+      "why_unreachable_or_limited": "Representable in S1 or S2_lib, yet HUMAN_M6 fails on some/all seeds due to 500-candidate cap, 280 two-stage sample cap, or library-order curriculum gap.",
+      "missing_primitive_or_mechanism": "none (search/stream/curriculum bottleneck)",
+      "minimal_space": "S2_lib",
+      "witness_program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "FIXPOINT_ITER",
+          "init": "src_0_else_99",
+          "agg": "nbr_min",
+          "relax": "min_self_agg_plus1",
+          "emit": "vec"
+        },
+        "combiner": "emit_weighted_vals"
+      }
+    },
+    {
+      "task_id": "grp_cc_span",
+      "domain": "graph",
+      "tier": 4,
+      "out_type": "list",
+      "reachable_S1": false,
+      "reachable_S2_lib": false,
+      "reachable_S2_any1": false,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 0.0,
+      "empirical_HUMAN_M6": 0.0,
+      "empirical_AI_SG_M6": 0.0,
+      "frontier_category": "B_MISSING_PRIMITIVE",
+      "why_unreachable_or_limited": "Representable in 2-stage ONLY when BOTH stage1 and stage1b include un-invented single-stage list primitives (e.g. running_min / cc_min_val) absent from Tier 1-2 library.",
+      "missing_primitive_or_mechanism": "un-invented dual stage1b primitive (FIXPOINT_ITER:min_self_agg)",
+      "minimal_space": "S2_any12",
+      "witness_program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "FIXPOINT_ITER",
+          "init": "node_val",
+          "agg": "nbr_max",
+          "relax": "max_self_agg",
+          "emit": "vec"
+        },
+        "stage1b": {
+          "kind": "FIXPOINT_ITER",
+          "init": "node_val",
+          "agg": "nbr_min",
+          "relax": "min_self_agg",
+          "emit": "vec"
+        },
+        "combiner": "emit_diff_two_prims"
+      }
+    },
+    {
+      "task_id": "grp_far_nodes_max",
+      "domain": "graph",
+      "tier": 4,
+      "out_type": "int",
+      "reachable_S1": false,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 0.75,
+      "empirical_HUMAN_M6": 0.75,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "A_SEARCH_FAILURE",
+      "why_unreachable_or_limited": "Representable in S1 or S2_lib, yet HUMAN_M6 fails on some/all seeds due to 500-candidate cap, 280 two-stage sample cap, or library-order curriculum gap.",
+      "missing_primitive_or_mechanism": "none (search/stream/curriculum bottleneck)",
+      "minimal_space": "S2_lib",
+      "witness_program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "FIXPOINT_ITER",
+          "init": "src_0_else_99",
+          "agg": "nbr_min",
+          "relax": "min_self_agg_plus1",
+          "emit": "vec"
+        },
+        "combiner": "emit_ge3_max_vals"
+      }
+    },
+    {
+      "task_id": "seq_prefix_sum",
+      "domain": "sequential",
+      "tier": 1,
+      "out_type": "list",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "add",
+          "args": [
+            "acc",
+            "x"
+          ]
+        },
+        "emit": "vec",
+        "family_tag": "accum",
+        "step_tag": "add"
+      }
+    },
+    {
+      "task_id": "seq_running_max",
+      "domain": "sequential",
+      "tier": 1,
+      "out_type": "list",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "first_x",
+        "step_ast": {
+          "op": "max",
+          "args": [
+            "acc",
+            "x"
+          ]
+        },
+        "emit": "vec",
+        "family_tag": "accum",
+        "step_tag": "max"
+      }
+    },
+    {
+      "task_id": "seq_scan_xor",
+      "domain": "sequential",
+      "tier": 1,
+      "out_type": "list",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "xor",
+          "args": [
+            "acc",
+            "x"
+          ]
+        },
+        "emit": "vec",
+        "family_tag": "accum",
+        "step_tag": "xor"
+      }
+    },
+    {
+      "task_id": "seq_longest_nondec",
+      "domain": "sequential",
+      "tier": 2,
+      "out_type": "int",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "if_pos_idx",
+          "args": [
+            {
+              "op": "if_ge",
+              "args": [
+                "x",
+                "prev_x",
+                {
+                  "op": "add",
+                  "args": [
+                    "acc",
+                    1
+                  ]
+                },
+                1
+              ]
+            },
+            1
+          ]
+        },
+        "emit": "max_vec",
+        "family_tag": "cond_run",
+        "step_tag": "nondec_run"
+      }
+    },
+    {
+      "task_id": "seq_kadane_max",
+      "domain": "sequential",
+      "tier": 2,
+      "out_type": "int",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "add",
+              "args": [
+                "acc",
+                "x"
+              ]
+            }
+          ]
+        },
+        "emit": "max_vec",
+        "family_tag": "cond_run",
+        "step_tag": "kadane"
+      }
+    },
+    {
+      "task_id": "seq_count_cross_k",
+      "domain": "sequential",
+      "tier": 2,
+      "out_type": "int",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "if_pos_idx",
+          "args": [
+            {
+              "op": "if_cross_up",
+              "args": [
+                "prev_x",
+                "x",
+                "p",
+                {
+                  "op": "add",
+                  "args": [
+                    "acc",
+                    1
+                  ]
+                },
+                "acc"
+              ]
+            },
+            0
+          ]
+        },
+        "emit": "last",
+        "family_tag": "cond_run",
+        "step_tag": "cross_up_p"
+      }
+    },
+    {
+      "task_id": "seq_max_drawdown",
+      "domain": "sequential",
+      "tier": 3,
+      "out_type": "int",
+      "reachable_S1": false,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 0.375,
+      "empirical_HUMAN_M6": 0.375,
+      "empirical_AI_SG_M6": 0.75,
+      "frontier_category": "A_SEARCH_FAILURE",
+      "why_unreachable_or_limited": "Representable in S1 or S2_lib, yet HUMAN_M6 fails on some/all seeds due to 500-candidate cap, 280 two-stage sample cap, or library-order curriculum gap.",
+      "missing_primitive_or_mechanism": "none (search/stream/curriculum bottleneck)",
+      "minimal_space": "S2_lib",
+      "witness_program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "SEQ_SCAN",
+          "init": "first_x",
+          "step_ast": {
+            "op": "max",
+            "args": [
+              "acc",
+              "x"
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "accum",
+          "step_tag": "max"
+        },
+        "combiner": "emit_max_z_minus_x"
+      }
+    },
+    {
+      "task_id": "seq_window_k_max_sum",
+      "domain": "sequential",
+      "tier": 3,
+      "out_type": "int",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 0.75,
+      "empirical_HUMAN_M6": 0.75,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "A_SEARCH_FAILURE",
+      "why_unreachable_or_limited": "Representable in S1 or S2_lib, yet HUMAN_M6 fails on some/all seeds due to 500-candidate cap, 280 two-stage sample cap, or library-order curriculum gap.",
+      "missing_primitive_or_mechanism": "none (search/stream/curriculum bottleneck)",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "WINDOW_REDUCE",
+        "win_mode": "param_k",
+        "agg": "sum",
+        "emit": "max_vec"
+      }
+    },
+    {
+      "task_id": "seq_prefix_range_span",
+      "domain": "sequential",
+      "tier": 4,
+      "out_type": "list",
+      "reachable_S1": false,
+      "reachable_S2_lib": false,
+      "reachable_S2_any1": false,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 0.0,
+      "empirical_HUMAN_M6": 0.0,
+      "empirical_AI_SG_M6": 0.0,
+      "frontier_category": "B_MISSING_PRIMITIVE",
+      "why_unreachable_or_limited": "Representable in 2-stage ONLY when BOTH stage1 and stage1b include un-invented single-stage list primitives (e.g. running_min / cc_min_val) absent from Tier 1-2 library.",
+      "missing_primitive_or_mechanism": "un-invented dual stage1b primitive (SEQ_SCAN:min)",
+      "minimal_space": "S2_any12",
+      "witness_program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "SEQ_SCAN",
+          "init": "first_x",
+          "step_ast": {
+            "op": "max",
+            "args": [
+              "acc",
+              "x"
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "accum",
+          "step_tag": "max"
+        },
+        "stage1b": {
+          "kind": "SEQ_SCAN",
+          "init": "first_x",
+          "step_ast": {
+            "op": "min",
+            "args": [
+              "acc",
+              "x"
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "accum",
+          "step_tag": "min"
+        },
+        "combiner": "emit_diff_two_prims"
+      }
+    },
+    {
+      "task_id": "seq_longest_above_half_rmax",
+      "domain": "sequential",
+      "tier": 4,
+      "out_type": "int",
+      "reachable_S1": false,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 0.25,
+      "empirical_HUMAN_M6": 0.25,
+      "empirical_AI_SG_M6": 0.75,
+      "frontier_category": "A_SEARCH_FAILURE",
+      "why_unreachable_or_limited": "Representable in S1 or S2_lib, yet HUMAN_M6 fails on some/all seeds due to 500-candidate cap, 280 two-stage sample cap, or library-order curriculum gap.",
+      "missing_primitive_or_mechanism": "none (search/stream/curriculum bottleneck)",
+      "minimal_space": "S2_lib",
+      "witness_program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "SEQ_SCAN",
+          "init": "first_x",
+          "step_ast": {
+            "op": "max",
+            "args": [
+              "acc",
+              "x"
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "accum",
+          "step_tag": "max"
+        },
+        "combiner": "pipe_above_half_z",
+        "stage2": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "if_gt",
+            "args": [
+              "x",
+              "p",
+              {
+                "op": "add",
+                "args": [
+                  "acc",
+                  1
+                ]
+              },
+              0
+            ]
+          },
+          "emit": "max_vec",
+          "family_tag": "cond_run",
+          "step_tag": "debounce_gt_p"
+        }
+      }
+    },
+    {
+      "task_id": "dyn_ewma_track",
+      "domain": "dynamic",
+      "tier": 1,
+      "out_type": "list",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "if_pos_idx",
+          "args": [
+            {
+              "op": "floordiv",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        "acc",
+                        {
+                          "op": "sub",
+                          "args": [
+                            100,
+                            "p"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        "x",
+                        "p"
+                      ]
+                    }
+                  ]
+                },
+                100
+              ]
+            },
+            "x"
+          ]
+        },
+        "emit": "vec",
+        "family_tag": "adaptive",
+        "step_tag": "ewma_100"
+      }
+    },
+    {
+      "task_id": "dyn_cusum_pos",
+      "domain": "dynamic",
+      "tier": 1,
+      "out_type": "list",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    "acc",
+                    "x"
+                  ]
+                },
+                "p"
+              ]
+            }
+          ]
+        },
+        "emit": "vec",
+        "family_tag": "cond_run",
+        "step_tag": "cusum_p"
+      }
+    },
+    {
+      "task_id": "dyn_peak_decay",
+      "domain": "dynamic",
+      "tier": 1,
+      "out_type": "list",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "if_pos_idx",
+          "args": [
+            {
+              "op": "max",
+              "args": [
+                "x",
+                {
+                  "op": "sub",
+                  "args": [
+                    "acc",
+                    "p"
+                  ]
+                }
+              ]
+            },
+            "x"
+          ]
+        },
+        "emit": "vec",
+        "family_tag": "adaptive",
+        "step_tag": "peak_decay"
+      }
+    },
+    {
+      "task_id": "dyn_hysteresis_latch",
+      "domain": "dynamic",
+      "tier": 2,
+      "out_type": "list",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "if_ge",
+          "args": [
+            "x",
+            "p",
+            1,
+            {
+              "op": "if_ge",
+              "args": [
+                {
+                  "op": "neg",
+                  "args": [
+                    "p"
+                  ]
+                },
+                "x",
+                0,
+                "acc"
+              ]
+            }
+          ]
+        },
+        "emit": "vec",
+        "family_tag": "adaptive",
+        "step_tag": "hysteresis"
+      }
+    },
+    {
+      "task_id": "dyn_debounce_k",
+      "domain": "dynamic",
+      "tier": 2,
+      "out_type": "list",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "if_gt",
+          "args": [
+            "x",
+            "p",
+            {
+              "op": "add",
+              "args": [
+                "acc",
+                1
+              ]
+            },
+            0
+          ]
+        },
+        "emit": "vec",
+        "family_tag": "cond_run",
+        "step_tag": "debounce_gt_p"
+      }
+    },
+    {
+      "task_id": "dyn_max_cusum_shock",
+      "domain": "dynamic",
+      "tier": 2,
+      "out_type": "int",
+      "reachable_S1": true,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 1.0,
+      "empirical_HUMAN_M6": 1.0,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "SOLVED_RELIABLY_HUMAN",
+      "why_unreachable_or_limited": "Solved 100% by HUMAN_M6.",
+      "missing_primitive_or_mechanism": "none",
+      "minimal_space": "S1",
+      "witness_program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    "acc",
+                    "x"
+                  ]
+                },
+                "p"
+              ]
+            }
+          ]
+        },
+        "emit": "max_vec",
+        "family_tag": "cond_run",
+        "step_tag": "cusum_p"
+      }
+    },
+    {
+      "task_id": "dyn_ewma_residual_abs",
+      "domain": "dynamic",
+      "tier": 3,
+      "out_type": "list",
+      "reachable_S1": false,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 0.75,
+      "empirical_HUMAN_M6": 0.75,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "A_SEARCH_FAILURE",
+      "why_unreachable_or_limited": "Representable in S1 or S2_lib, yet HUMAN_M6 fails on some/all seeds due to 500-candidate cap, 280 two-stage sample cap, or library-order curriculum gap.",
+      "missing_primitive_or_mechanism": "none (search/stream/curriculum bottleneck)",
+      "minimal_space": "S2_lib",
+      "witness_program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "if_pos_idx",
+            "args": [
+              {
+                "op": "floordiv",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          "acc",
+                          {
+                            "op": "sub",
+                            "args": [
+                              100,
+                              "p"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          "x",
+                          "p"
+                        ]
+                      }
+                    ]
+                  },
+                  100
+                ]
+              },
+              "x"
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "adaptive",
+          "step_tag": "ewma_100"
+        },
+        "combiner": "emit_abs_x_minus_z"
+      }
+    },
+    {
+      "task_id": "dyn_adaptive_cusum",
+      "domain": "dynamic",
+      "tier": 3,
+      "out_type": "list",
+      "reachable_S1": false,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 0.5,
+      "empirical_HUMAN_M6": 0.5,
+      "empirical_AI_SG_M6": 1.0,
+      "frontier_category": "A_SEARCH_FAILURE",
+      "why_unreachable_or_limited": "Representable in S1 or S2_lib, yet HUMAN_M6 fails on some/all seeds due to 500-candidate cap, 280 two-stage sample cap, or library-order curriculum gap.",
+      "missing_primitive_or_mechanism": "none (search/stream/curriculum bottleneck)",
+      "minimal_space": "S2_lib",
+      "witness_program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "if_pos_idx",
+            "args": [
+              {
+                "op": "floordiv",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          "acc",
+                          {
+                            "op": "sub",
+                            "args": [
+                              100,
+                              "p"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          "x",
+                          "p"
+                        ]
+                      }
+                    ]
+                  },
+                  100
+                ]
+              },
+              "x"
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "adaptive",
+          "step_tag": "ewma_100"
+        },
+        "combiner": "pipe_x_minus_z",
+        "stage2": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "max",
+            "args": [
+              0,
+              {
+                "op": "sub",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      "acc",
+                      "x"
+                    ]
+                  },
+                  "p"
+                ]
+              }
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "cond_run",
+          "step_tag": "cusum_p"
+        }
+      }
+    },
+    {
+      "task_id": "dyn_regime_switch_count",
+      "domain": "dynamic",
+      "tier": 4,
+      "out_type": "int",
+      "reachable_S1": false,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 0.25,
+      "empirical_HUMAN_M6": 0.25,
+      "empirical_AI_SG_M6": 0.875,
+      "frontier_category": "A_SEARCH_FAILURE",
+      "why_unreachable_or_limited": "Representable in S1 or S2_lib, yet HUMAN_M6 fails on some/all seeds due to 500-candidate cap, 280 two-stage sample cap, or library-order curriculum gap.",
+      "missing_primitive_or_mechanism": "none (search/stream/curriculum bottleneck)",
+      "minimal_space": "S2_lib",
+      "witness_program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "if_ge",
+            "args": [
+              "x",
+              "p",
+              1,
+              {
+                "op": "if_ge",
+                "args": [
+                  {
+                    "op": "neg",
+                    "args": [
+                      "p"
+                    ]
+                  },
+                  "x",
+                  0,
+                  "acc"
+                ]
+              }
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "adaptive",
+          "step_tag": "hysteresis"
+        },
+        "combiner": "pipe_direct",
+        "stage2": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "if_pos_idx",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  "acc",
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "op": "sub",
+                        "args": [
+                          "x",
+                          "prev_x"
+                        ]
+                      },
+                      {
+                        "op": "sub",
+                        "args": [
+                          "x",
+                          "prev_x"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "acc"
+            ]
+          },
+          "emit": "last",
+          "family_tag": "poly",
+          "step_tag": "sq_diff_sum"
+        }
+      }
+    },
+    {
+      "task_id": "dyn_shock_persistence_max",
+      "domain": "dynamic",
+      "tier": 4,
+      "out_type": "int",
+      "reachable_S1": false,
+      "reachable_S2_lib": true,
+      "reachable_S2_any1": true,
+      "reachable_S2_any12": true,
+      "reachable_S3_comp": true,
+      "empirical_HUMAN_M3": 0.0,
+      "empirical_HUMAN_M6": 0.0,
+      "empirical_AI_SG_M6": 0.0,
+      "frontier_category": "A_SEARCH_FAILURE",
+      "why_unreachable_or_limited": "Representable in S1 or S2_lib, yet HUMAN_M6 fails on some/all seeds due to 500-candidate cap, 280 two-stage sample cap, or library-order curriculum gap.",
+      "missing_primitive_or_mechanism": "none (search/stream/curriculum bottleneck)",
+      "minimal_space": "S2_lib",
+      "witness_program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "if_pos_idx",
+            "args": [
+              {
+                "op": "floordiv",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          "acc",
+                          {
+                            "op": "sub",
+                            "args": [
+                              100,
+                              "p"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          "x",
+                          "p"
+                        ]
+                      }
+                    ]
+                  },
+                  100
+                ]
+              },
+              "x"
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "adaptive",
+          "step_tag": "ewma_100"
+        },
+        "combiner": "pipe_x_minus_z",
+        "stage2": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "if_gt",
+            "args": [
+              "x",
+              "p",
+              {
+                "op": "add",
+                "args": [
+                  "acc",
+                  1
+                ]
+              },
+              0
+            ]
+          },
+          "emit": "max_vec",
+          "family_tag": "cond_run",
+          "step_tag": "debounce_gt_p"
+        }
+      }
+    }
+  ],
+  "external_category_D_boundary_suite": [
+    {
+      "task_id": "ext_sorted_vec",
+      "domain": "sequential",
+      "out_type": "list",
+      "reachable_S1": false,
+      "reachable_S2_any12": false,
+      "reachable_S3_comp": false,
+      "frontier_category": "D_OUTSIDE_PROGRAM_SPACE",
+      "mathematical_solvability": "TRIVIALLY COMPUTABLE in general Python; outside ONLY the restricted Micro-IR v1 language.",
+      "proof_reason": "Requires comparison-based permutation/sorting (Omega(n log n) state); Micro-IR SEQ_SCAN has O(1) scalar accumulator and no array indexing/swapping."
+    },
+    {
+      "task_id": "ext_suffix_max",
+      "domain": "sequential",
+      "out_type": "list",
+      "reachable_S1": false,
+      "reachable_S2_any12": false,
+      "reachable_S3_comp": false,
+      "frontier_category": "D_OUTSIDE_PROGRAM_SPACE",
+      "mathematical_solvability": "TRIVIALLY COMPUTABLE in general Python; outside ONLY the restricted Micro-IR v1 language.",
+      "proof_reason": "Requires right-to-left (anti-causal) scan; Micro-IR SEQ_SCAN is strictly causal left-to-right (output[i] depends only on seq[0..i])."
+    },
+    {
+      "task_id": "ext_lis_length",
+      "domain": "sequential",
+      "out_type": "int",
+      "reachable_S1": false,
+      "reachable_S2_any12": false,
+      "reachable_S3_comp": false,
+      "frontier_category": "D_OUTSIDE_PROGRAM_SPACE",
+      "mathematical_solvability": "TRIVIALLY COMPUTABLE in general Python; outside ONLY the restricted Micro-IR v1 language.",
+      "proof_reason": "Requires dynamic programming over all prior indices j < i (O(n) state); Micro-IR SEQ_SCAN maintains a single scalar accumulator."
+    },
+    {
+      "task_id": "ext_two_hop_count",
+      "domain": "graph",
+      "out_type": "int",
+      "reachable_S1": false,
+      "reachable_S2_any12": false,
+      "reachable_S3_comp": false,
+      "frontier_category": "D_OUTSIDE_PROGRAM_SPACE",
+      "mathematical_solvability": "TRIVIALLY COMPUTABLE in general Python; outside ONLY the restricted Micro-IR v1 language.",
+      "proof_reason": "Requires counting nodes with exact distance == 2; Micro-IR FIXPOINT_EMITS only has (vec, max_finite, min_vec, sum_vec, count_pos) and graph combiners lack exact-distance equality filter."
+    },
+    {
+      "task_id": "ext_median_int",
+      "domain": "algebraic",
+      "out_type": "int",
+      "reachable_S1": false,
+      "reachable_S2_any12": false,
+      "reachable_S3_comp": false,
+      "frontier_category": "D_OUTSIDE_PROGRAM_SPACE",
+      "mathematical_solvability": "TRIVIALLY COMPUTABLE in general Python; outside ONLY the restricted Micro-IR v1 language.",
+      "proof_reason": "Order statistic requires O(n) memory / selection; single-pass O(1)-register SEQ_SCAN cannot compute exact median of arbitrary-length streams."
+    },
+    {
+      "task_id": "ext_poly_mod_1009",
+      "domain": "algebraic",
+      "out_type": "int",
+      "reachable_S1": false,
+      "reachable_S2_any12": false,
+      "reachable_S3_comp": false,
+      "frontier_category": "D_OUTSIDE_PROGRAM_SPACE",
+      "mathematical_solvability": "TRIVIALLY COMPUTABLE in general Python; outside ONLY the restricted Micro-IR v1 language.",
+      "proof_reason": "Requires prime modulus 1009, which is not in the fixed SEQ_STEP_TEMPLATES constants {97, 997} (representation vocabulary gap, not mathematical unsolvability)."
+    }
+  ],
+  "epistemic_guardrail": "No task is called mathematically unsolvable because CAIN failed to find a solution. Every Category D task has an explicit executable Python witness and a structural proof showing which Micro-IR language constraint excludes it."
+}

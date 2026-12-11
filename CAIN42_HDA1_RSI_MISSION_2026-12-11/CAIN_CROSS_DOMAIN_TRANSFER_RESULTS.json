@@ -1,0 +1,581 @@
+{
+  "schema": "cain42.cross_domain_transfer_results.v1",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "generated_at": "2026-12-11T23:14:37Z",
+  "unseen_target_domain": "dynamic",
+  "training_domains": [
+    "algebraic",
+    "graph",
+    "sequential"
+  ],
+  "n_confirmatory_seeds": 30,
+  "confirmatory_arm_transfer_summary": {
+    "STREAM_V2_FULL_M3": {
+      "transfer_mean": 0.9,
+      "transfer_sd": 0.058722,
+      "full_ops_mean": 14791.43,
+      "transfer_per_1k_full_ops": 0.060846,
+      "false_positives": 0
+    },
+    "STREAM_V2_FULL_M2": {
+      "transfer_mean": 0.856667,
+      "transfer_sd": 0.072793,
+      "full_ops_mean": 13262.97,
+      "transfer_per_1k_full_ops": 0.064591,
+      "false_positives": 0
+    },
+    "STREAM_V2_NO_INVENTION": {
+      "transfer_mean": 0.883333,
+      "transfer_sd": 0.069893,
+      "full_ops_mean": 14750.63,
+      "transfer_per_1k_full_ops": 0.059884,
+      "false_positives": 0
+    },
+    "STREAM_V2_NO_DIAGNOSIS": {
+      "transfer_mean": 0.813333,
+      "transfer_sd": 0.081931,
+      "full_ops_mean": 26731.97,
+      "transfer_per_1k_full_ops": 0.030425,
+      "false_positives": 0
+    },
+    "STREAM_V2_SINGLE_GEN": {
+      "transfer_mean": 0.87,
+      "transfer_sd": 0.095231,
+      "full_ops_mean": 17378.77,
+      "transfer_per_1k_full_ops": 0.050061,
+      "false_positives": 0
+    },
+    "STREAM_V2_RANDOMIZED": {
+      "transfer_mean": 0.806667,
+      "transfer_sd": 0.082768,
+      "full_ops_mean": 39670.3,
+      "transfer_per_1k_full_ops": 0.020334,
+      "false_positives": 0
+    },
+    "HUMAN_M3": {
+      "transfer_mean": 0.76,
+      "transfer_sd": 0.072397,
+      "full_ops_mean": 21985.57,
+      "transfer_per_1k_full_ops": 0.034568,
+      "false_positives": 0
+    },
+    "HUMAN_4X_M12": {
+      "transfer_mean": 0.76,
+      "transfer_sd": 0.072397,
+      "full_ops_mean": 22025.7,
+      "transfer_per_1k_full_ops": 0.034505,
+      "false_positives": 0
+    },
+    "FROZEN_AI_BF_M3": {
+      "transfer_mean": 0.816667,
+      "transfer_sd": 0.059209,
+      "full_ops_mean": 25559.0,
+      "transfer_per_1k_full_ops": 0.031952,
+      "false_positives": 0
+    },
+    "FROZEN_AI_BF_M6": {
+      "transfer_mean": 0.88,
+      "transfer_sd": 0.055086,
+      "full_ops_mean": 28433.27,
+      "transfer_per_1k_full_ops": 0.03095,
+      "false_positives": 0
+    },
+    "EXISTING_AI_SG_M6": {
+      "transfer_mean": 0.893333,
+      "transfer_sd": 0.052083,
+      "full_ops_mean": 40407.63,
+      "transfer_per_1k_full_ops": 0.022108,
+      "false_positives": 0
+    }
+  },
+  "confirmatory_transfer_comparisons": {
+    "STREAM_V2_FULL_M3_vs_HUMAN_M3": {
+      "transfer": {
+        "n": 30,
+        "mean": 0.14,
+        "sd": 0.096847,
+        "se": 0.017682,
+        "t": 7.9178,
+        "p_one_sided_approx": 1.2089825095492598e-15,
+        "ci95_t": [
+          0.103841,
+          0.176159
+        ],
+        "ci95_boot": [
+          0.106667,
+          0.173333
+        ],
+        "cohens_d": 1.4456,
+        "wins": 28,
+        "ties": 1,
+        "losses": 1
+      },
+      "full_ops_ratio": 0.6728
+    },
+    "STREAM_V2_FULL_M3_vs_HUMAN_4X_M12": {
+      "transfer": {
+        "n": 30,
+        "mean": 0.14,
+        "sd": 0.096847,
+        "se": 0.017682,
+        "t": 7.9178,
+        "p_one_sided_approx": 1.2089825095492598e-15,
+        "ci95_t": [
+          0.103841,
+          0.176159
+        ],
+        "ci95_boot": [
+          0.106667,
+          0.173333
+        ],
+        "cohens_d": 1.4456,
+        "wins": 28,
+        "ties": 1,
+        "losses": 1
+      },
+      "full_ops_ratio": 0.6716
+    },
+    "STREAM_V2_FULL_M3_vs_EXISTING_AI_SG_M6": {
+      "transfer": {
+        "n": 30,
+        "mean": 0.006667,
+        "sd": 0.069149,
+        "se": 0.012625,
+        "t": 0.5281,
+        "p_one_sided_approx": 0.29872924372685944,
+        "ci95_t": [
+          -0.019151,
+          0.032484
+        ],
+        "ci95_boot": [
+          -0.016667,
+          0.033333
+        ],
+        "cohens_d": 0.0964,
+        "wins": 8,
+        "ties": 16,
+        "losses": 6
+      },
+      "full_ops_ratio": 0.3661
+    },
+    "STREAM_V2_FULL_M3_vs_FROZEN_AI_BF_M3": {
+      "transfer": {
+        "n": 30,
+        "mean": 0.083333,
+        "sd": 0.087428,
+        "se": 0.015962,
+        "t": 5.2207,
+        "p_one_sided_approx": 8.912724366411765e-08,
+        "ci95_t": [
+          0.050691,
+          0.115976
+        ],
+        "ci95_boot": [
+          0.053333,
+          0.116667
+        ],
+        "cohens_d": 0.9532,
+        "wins": 18,
+        "ties": 11,
+        "losses": 1
+      },
+      "full_ops_ratio": 0.5787
+    },
+    "STREAM_V2_FULL_M3_vs_FROZEN_AI_BF_M6": {
+      "transfer": {
+        "n": 30,
+        "mean": 0.02,
+        "sd": 0.071438,
+        "se": 0.013043,
+        "t": 1.5334,
+        "p_one_sided_approx": 0.06258722751226058,
+        "ci95_t": [
+          -0.006673,
+          0.046673
+        ],
+        "ci95_boot": [
+          -0.006667,
+          0.043333
+        ],
+        "cohens_d": 0.28,
+        "wins": 11,
+        "ties": 14,
+        "losses": 5
+      },
+      "full_ops_ratio": 0.5202
+    },
+    "STREAM_V2_FULL_M3_vs_STREAM_V2_RANDOMIZED": {
+      "transfer": {
+        "n": 30,
+        "mean": 0.093333,
+        "sd": 0.094443,
+        "se": 0.017243,
+        "t": 5.4129,
+        "p_one_sided_approx": 3.101434189690392e-08,
+        "ci95_t": [
+          0.058072,
+          0.128595
+        ],
+        "ci95_boot": [
+          0.06,
+          0.126667
+        ],
+        "cohens_d": 0.9882,
+        "wins": 20,
+        "ties": 9,
+        "losses": 1
+      },
+      "full_ops_ratio": 0.3729
+    },
+    "STREAM_V2_FULL_M3_vs_STREAM_V2_SINGLE_GEN": {
+      "transfer": {
+        "n": 30,
+        "mean": 0.03,
+        "sd": 0.095231,
+        "se": 0.017387,
+        "t": 1.7255,
+        "p_one_sided_approx": 0.04222297895908365,
+        "ci95_t": [
+          -0.005556,
+          0.065556
+        ],
+        "ci95_boot": [
+          -0.003333,
+          0.066667
+        ],
+        "cohens_d": 0.315,
+        "wins": 10,
+        "ties": 15,
+        "losses": 5
+      },
+      "full_ops_ratio": 0.8511
+    },
+    "STREAM_V2_FULL_M3_vs_STREAM_V2_NO_INVENTION": {
+      "transfer": {
+        "n": 30,
+        "mean": 0.016667,
+        "sd": 0.079148,
+        "se": 0.01445,
+        "t": 1.1534,
+        "p_one_sided_approx": 0.12437813005233411,
+        "ci95_t": [
+          -0.012884,
+          0.046218
+        ],
+        "ci95_boot": [
+          -0.01,
+          0.04
+        ],
+        "cohens_d": 0.2106,
+        "wins": 12,
+        "ties": 11,
+        "losses": 7
+      },
+      "full_ops_ratio": 1.0028
+    },
+    "STREAM_V2_FULL_M3_vs_STREAM_V2_NO_DIAGNOSIS": {
+      "transfer": {
+        "n": 30,
+        "mean": 0.086667,
+        "sd": 0.09732,
+        "se": 0.017768,
+        "t": 4.8776,
+        "p_one_sided_approx": 5.368438471902649e-07,
+        "ci95_t": [
+          0.050331,
+          0.123003
+        ],
+        "ci95_boot": [
+          0.053333,
+          0.12
+        ],
+        "cohens_d": 0.8905,
+        "wins": 19,
+        "ties": 9,
+        "losses": 2
+      },
+      "full_ops_ratio": 0.5533
+    },
+    "STREAM_V2_FULL_M2_vs_HUMAN_M3": {
+      "transfer": {
+        "n": 30,
+        "mean": 0.096667,
+        "sd": 0.103335,
+        "se": 0.018866,
+        "t": 5.1238,
+        "p_one_sided_approx": 1.4974769963888507e-07,
+        "ci95_t": [
+          0.058085,
+          0.135248
+        ],
+        "ci95_boot": [
+          0.06,
+          0.133333
+        ],
+        "cohens_d": 0.9355,
+        "wins": 22,
+        "ties": 5,
+        "losses": 3
+      },
+      "full_ops_ratio": 0.6033
+    },
+    "STREAM_V2_FULL_M2_vs_HUMAN_4X_M12": {
+      "transfer": {
+        "n": 30,
+        "mean": 0.096667,
+        "sd": 0.103335,
+        "se": 0.018866,
+        "t": 5.1238,
+        "p_one_sided_approx": 1.4974769963888507e-07,
+        "ci95_t": [
+          0.058085,
+          0.135248
+        ],
+        "ci95_boot": [
+          0.06,
+          0.133333
+        ],
+        "cohens_d": 0.9355,
+        "wins": 22,
+        "ties": 5,
+        "losses": 3
+      },
+      "full_ops_ratio": 0.6022
+    },
+    "STREAM_V2_FULL_M2_vs_EXISTING_AI_SG_M6": {
+      "transfer": {
+        "n": 30,
+        "mean": -0.036667,
+        "sd": 0.080872,
+        "se": 0.014765,
+        "t": -2.4833,
+        "p_one_sided_approx": 0.99349209432699,
+        "ci95_t": [
+          -0.066861,
+          -0.006472
+        ],
+        "ci95_boot": [
+          -0.066667,
+          -0.01
+        ],
+        "cohens_d": -0.4534,
+        "wins": 2,
+        "ties": 18,
+        "losses": 10
+      },
+      "full_ops_ratio": 0.3282
+    },
+    "STREAM_V2_FULL_M2_vs_FROZEN_AI_BF_M3": {
+      "transfer": {
+        "n": 30,
+        "mean": 0.04,
+        "sd": 0.072397,
+        "se": 0.013218,
+        "t": 3.0262,
+        "p_one_sided_approx": 0.0012382365645723476,
+        "ci95_t": [
+          0.012969,
+          0.067031
+        ],
+        "ci95_boot": [
+          0.013333,
+          0.066667
+        ],
+        "cohens_d": 0.5525,
+        "wins": 12,
+        "ties": 16,
+        "losses": 2
+      },
+      "full_ops_ratio": 0.5189
+    },
+    "STREAM_V2_FULL_M2_vs_FROZEN_AI_BF_M6": {
+      "transfer": {
+        "n": 30,
+        "mean": -0.023333,
+        "sd": 0.08172,
+        "se": 0.01492,
+        "t": -1.5639,
+        "p_one_sided_approx": 0.9410794698283339,
+        "ci95_t": [
+          -0.053845,
+          0.007178
+        ],
+        "ci95_boot": [
+          -0.053333,
+          0.003333
+        ],
+        "cohens_d": -0.2855,
+        "wins": 5,
+        "ties": 15,
+        "losses": 10
+      },
+      "full_ops_ratio": 0.4665
+    },
+    "STREAM_V2_FULL_M2_vs_STREAM_V2_RANDOMIZED": {
+      "transfer": {
+        "n": 30,
+        "mean": 0.05,
+        "sd": 0.097379,
+        "se": 0.017779,
+        "t": 2.8123,
+        "p_one_sided_approx": 0.0024593490727555737,
+        "ci95_t": [
+          0.013642,
+          0.086358
+        ],
+        "ci95_boot": [
+          0.013333,
+          0.083333
+        ],
+        "cohens_d": 0.5135,
+        "wins": 16,
+        "ties": 10,
+        "losses": 4
+      },
+      "full_ops_ratio": 0.3343
+    },
+    "STREAM_V2_FULL_M2_vs_STREAM_V2_SINGLE_GEN": {
+      "transfer": {
+        "n": 30,
+        "mean": -0.013333,
+        "sd": 0.086037,
+        "se": 0.015708,
+        "t": -0.8488,
+        "p_one_sided_approx": 0.8020095164270306,
+        "ci95_t": [
+          -0.045456,
+          0.01879
+        ],
+        "ci95_boot": [
+          -0.043333,
+          0.016667
+        ],
+        "cohens_d": -0.155,
+        "wins": 6,
+        "ties": 14,
+        "losses": 10
+      },
+      "full_ops_ratio": 0.7632
+    },
+    "STREAM_V2_FULL_M2_vs_STREAM_V2_NO_INVENTION": {
+      "transfer": {
+        "n": 30,
+        "mean": -0.026667,
+        "sd": 0.073968,
+        "se": 0.013505,
+        "t": -1.9746,
+        "p_one_sided_approx": 0.9758448668773027,
+        "ci95_t": [
+          -0.054284,
+          0.00095
+        ],
+        "ci95_boot": [
+          -0.053333,
+          -0.0
+        ],
+        "cohens_d": -0.3605,
+        "wins": 5,
+        "ties": 12,
+        "losses": 13
+      },
+      "full_ops_ratio": 0.8991
+    },
+    "STREAM_V2_FULL_M2_vs_STREAM_V2_NO_DIAGNOSIS": {
+      "transfer": {
+        "n": 30,
+        "mean": 0.043333,
+        "sd": 0.104,
+        "se": 0.018988,
+        "t": 2.2822,
+        "p_one_sided_approx": 0.011239722942844962,
+        "ci95_t": [
+          0.004503,
+          0.082163
+        ],
+        "ci95_boot": [
+          0.006667,
+          0.08
+        ],
+        "cohens_d": 0.4167,
+        "wins": 14,
+        "ties": 11,
+        "losses": 5
+      },
+      "full_ops_ratio": 0.4961
+    }
+  },
+  "per_task_dynamic_transfer_rates": {
+    "STREAM_V2_FULL_M3": {
+      "dyn_adaptive_cusum": 0.6,
+      "dyn_cusum_pos": 1.0,
+      "dyn_debounce_k": 1.0,
+      "dyn_ewma_residual_abs": 1.0,
+      "dyn_ewma_track": 1.0,
+      "dyn_hysteresis_latch": 1.0,
+      "dyn_max_cusum_shock": 1.0,
+      "dyn_peak_decay": 1.0,
+      "dyn_regime_switch_count": 0.5,
+      "dyn_shock_persistence_max": 0.9
+    },
+    "STREAM_V2_FULL_M2": {
+      "dyn_adaptive_cusum": 0.4333,
+      "dyn_cusum_pos": 1.0,
+      "dyn_debounce_k": 1.0,
+      "dyn_ewma_residual_abs": 1.0,
+      "dyn_ewma_track": 1.0,
+      "dyn_hysteresis_latch": 1.0,
+      "dyn_max_cusum_shock": 1.0,
+      "dyn_peak_decay": 1.0,
+      "dyn_regime_switch_count": 0.4667,
+      "dyn_shock_persistence_max": 0.6667
+    },
+    "STREAM_V2_NO_INVENTION": {
+      "dyn_adaptive_cusum": 0.5667,
+      "dyn_cusum_pos": 1.0,
+      "dyn_debounce_k": 1.0,
+      "dyn_ewma_residual_abs": 1.0,
+      "dyn_ewma_track": 1.0,
+      "dyn_hysteresis_latch": 1.0,
+      "dyn_max_cusum_shock": 1.0,
+      "dyn_peak_decay": 1.0,
+      "dyn_regime_switch_count": 0.4,
+      "dyn_shock_persistence_max": 0.8667
+    },
+    "STREAM_V2_NO_DIAGNOSIS": {
+      "dyn_adaptive_cusum": 0.6,
+      "dyn_cusum_pos": 1.0,
+      "dyn_debounce_k": 1.0,
+      "dyn_ewma_residual_abs": 1.0,
+      "dyn_ewma_track": 1.0,
+      "dyn_hysteresis_latch": 1.0,
+      "dyn_max_cusum_shock": 1.0,
+      "dyn_peak_decay": 1.0,
+      "dyn_regime_switch_count": 0.2333,
+      "dyn_shock_persistence_max": 0.3
+    },
+    "STREAM_V2_SINGLE_GEN": {
+      "dyn_adaptive_cusum": 0.6,
+      "dyn_cusum_pos": 1.0,
+      "dyn_debounce_k": 1.0,
+      "dyn_ewma_residual_abs": 1.0,
+      "dyn_ewma_track": 1.0,
+      "dyn_hysteresis_latch": 1.0,
+      "dyn_max_cusum_shock": 1.0,
+      "dyn_peak_decay": 1.0,
+      "dyn_regime_switch_count": 0.4,
+      "dyn_shock_persistence_max": 0.7
+    },
+    "STREAM_V2_RANDOMIZED": {
+      "dyn_adaptive_cusum": 0.7333,
+      "dyn_cusum_pos": 1.0,
+      "dyn_debounce_k": 1.0,
+      "dyn_ewma_residual_abs": 0.9,
+      "dyn_ewma_track": 1.0,
+      "dyn_hysteresis_latch": 1.0,
+      "dyn_max_cusum_shock": 0.7667,
+      "dyn_peak_decay": 1.0,
+      "dyn_regime_switch_count": 0.5,
+      "dyn_shock_persistence_max": 0.1667
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "cain42.second_order_rsi.preregistration.v1",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "frozen_at": "2026-12-11T23:20:34Z",
+  "study_title": "CAIN-42 Genuine Second-Order RSI & Provenance Inheritance Confirmatory Study (RSI-SO-1)",
+  "epistemic_note": "Modifying code or spawning agents is NOT RSI. This study tests whether upgrading the process P that discovers mechanism improvements (P0 -> P1 -> P2) measurably outperforms keeping P frozen (FIRST_ORDER_STATIC_META) at equal total compute on fresh seeds.",
+  "n_seeds": 20,
+  "randomness_beacon": {
+    "source": "drand_public_latest",
+    "round": 6720007,
+    "randomness": "8b4679a491dee13d31235d9e11cbfa43d2eb7c4bd2b0b2695d115d3047b8570a"
+  },
+  "seeds": [
+    829486,
+    812006,
+    817350,
+    842906,
+    870280,
+    851992,
+    824027,
+    865920,
+    826946,
+    861856,
+    834233,
+    896353,
+    884152,
+    832477,
+    852631,
+    868262,
+    888591,
+    859510,
+    845214,
+    836505
+  ],
+  "arms": [
+    "SECOND_ORDER_RSI",
+    "FIRST_ORDER_STATIC_META",
+    "FROZEN_M0_EQUAL_COMPUTE",
+    "RANDOM_META_EQUAL_COMPUTE",
+    "SINGLE_GEN_META",
+    "HUMAN_DESIGNED_META",
+    "NO_INHERITANCE_ABLATION",
+    "INHERITANCE_ONLY_FROZEN_M"
+  ],
+  "hypotheses": {
+    "H_SO_PRIMARY": {
+      "treatment": "SECOND_ORDER_RSI",
+      "control": "FIRST_ORDER_STATIC_META",
+      "metrics": [
+        "final_all_solve_rate",
+        "pure_mech_gen4_solve",
+        "cold_start_p_final_solve"
+      ],
+      "sesoi": 0.04,
+      "max_full_ops_ratio": 1.15,
+      "rule": "SECOND_ORDER_RSI_SUPPORTED iff mean(final_all_solve_rate diff) >= 0.04 AND 95% t-CI lower bound > 0 AND full_ops_ratio <= 1.15 AND zero false positives AND cold_start_p_final_solve mean diff > 0 (CI lower bound > 0). Otherwise honestly report PARTIAL or SECOND_ORDER_RSI_NOT_SUPPORTED."
+    },
+    "H_FO_FIRST_ORDER": {
+      "treatment": "SECOND_ORDER_RSI",
+      "controls": [
+        "FROZEN_M0_EQUAL_COMPUTE",
+        "RANDOM_META_EQUAL_COMPUTE",
+        "SINGLE_GEN_META",
+        "HUMAN_DESIGNED_META"
+      ],
+      "sesoi": 0.05
+    },
+    "H_GEN_PROGRESSION": {
+      "description": "Generational progression Gen 1 -> Gen 2 -> Gen 3 -> Gen 4 on pure_mech_solve_rate; stopping rule: cease claiming further generational improvement once delta < 0.01 or CI includes 0."
+    },
+    "H_INH_PHASE8": {
+      "treatment": "SECOND_ORDER_RSI",
+      "controls": [
+        "NO_INHERITANCE_ABLATION",
+        "INHERITANCE_ONLY_FROZEN_M"
+      ],
+      "description": "Tests whether provenance-aware primitive inheritance compounds with mechanism evolution and detects negative transfer, redundancy, or regressions."
+    }
+  },
+  "stopping_rule": "Every (arm, seed) runs exactly once; no optional stopping, no seed exclusion.",
+  "code_hashes": {
+    "cain/hda2_rsi/primitive_inventor.py": "562ed156c8a28234de74864d2dab39dd5f97d089fa07cffe0b5c870736bc2d37",
+    "cain/hda2_rsi/stream_v2.py": "fa771815e9ce7c493e257f9d7e6a3186bfb3f26fc9070bd638ac1e7efd5959df",
+    "cain/hda2_rsi/second_order_rsi.py": "0f5adce3ee6da6c59d59e8196b76c7588e1499bab6f64cfb307225d1ff4b6377"
+  }
+}

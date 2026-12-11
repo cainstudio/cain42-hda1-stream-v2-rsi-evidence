@@ -1,0 +1,390 @@
+{
+  "schema": "cain42.failure_register.v1",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "generated_at": "2026-12-11T23:25:33Z",
+  "total_recorded_failures_and_limits": 8,
+  "entries": [
+    {
+      "id": "FAIL-01",
+      "phase": "Phase 1 (HDA-1 MULT=3 Preliminary Regime)",
+      "description": "At MULT=3 on 20 fresh confirmatory seeds, AI_BF_M3 (+0.0233) and AI_SG_M3 (+0.0317) failed to cross the preregistered +0.05 SESOI threshold.",
+      "severity": "informative_null",
+      "evidence": {
+        "solve": {
+          "n": 20,
+          "mean": 0.031667,
+          "sd": 0.047726,
+          "se": 0.010672,
+          "t": 2.9673,
+          "p_one_sided_approx": 0.001502131119699139,
+          "ci95_t": [
+            0.00933,
+            0.054003
+          ],
+          "ci95_boot": [
+            0.011667,
+            0.051667
+          ],
+          "cohens_d": 0.6635,
+          "wins": 12,
+          "ties": 4,
+          "losses": 4
+        },
+        "full_ops_ratio": 1.3393,
+        "meets_sesoi_005": false
+      },
+      "remediation": "Resolved in frozen HDA-1 at MULT=6 (+0.0756 / +0.0589) and definitively solved at LOWER compute in Phase 5 Stream V2 (+0.1500 at 0.673x HUMAN ops)."
+    },
+    {
+      "id": "FAIL-02",
+      "phase": "Phase 1 (HDA-1 Compute Efficiency Deficit)",
+      "description": "Frozen HDA-1 AI_SG_M6 beat HUMAN_M6 on solve rate (+0.0756 / +0.0589) ONLY by spending 1.87x more actual full-ledger compute (0.022 vs 0.038 solve/1k ops).",
+      "severity": "efficiency_limitation",
+      "evidence": {
+        "salt_A_ratio": 1.878,
+        "salt_B_ratio": 1.8647
+      },
+      "remediation": "Eliminated in Phase 5 CAIN_ADAPTIVE_DISCOVERY_STREAM_V2 (0.6728x of HUMAN ops, 1.755x higher efficiency than HUMAN, 2.982x higher than AI_SG)."
+    },
+    {
+      "id": "FAIL-03",
+      "phase": "Phase 1 (Frozen HDA-1 Deviation D1 & Dev Grid Interrupt)",
+      "description": "Frozen confirm.py computed ops_ratio from eval_ops_total instead of full_ops; 768-lever dev grid (artifacts/hda/dev/grid.log, 0 bytes) was stopped early to free host CPU.",
+      "severity": "disclosed_deviation",
+      "evidence": {
+        "schema": "cain42.hda1.deviations.v1",
+        "D1": {
+          "what": "The preregistered rule gates the compute ratio on the full ledger, but the frozen confirm.py analyze() computes ops_ratio from the engine's eval_ops_total (which omits fresh-task and final-evaluation search).",
+          "found": "before the confirmatory results were read, after the freeze; confirm.py was not edited",
+          "handling": "verify_hda1_offline.py applies the rule as written (full ledger). Full-ledger ratio 1.878 (A) / 1.865 (B); eval_ops ratio 1.677 / 1.696. Both are under the 3.0 cap, so the decision is the same either way."
+        }
+      },
+      "remediation": "verify_hda1_offline.py enforces full-ledger ratio (passes 38/38); grid was never used to select confirmatory arms."
+    },
+    {
+      "id": "FAIL-04",
+      "phase": "Phase 2 (Human Mechanism Forensics)",
+      "description": "Two of the four purported human-designed mechanisms (dedup_semantics and adv_screen_first) contributed exactly 0.0000 solve gain; memory_boost=0.25 slightly hurt solve rate.",
+      "severity": "null_mechanism",
+      "evidence": {
+        "solve_rate": {
+          "fail_fast_screening": 0.106251,
+          "semantic_deduplication_engine_flag": 0.0,
+          "adversarial_screening_first": 0.0,
+          "diagnostic_prior_065_vs_025": 0.039583
+        },
+        "full_ops": {
+          "fail_fast_screening": -33570.241667,
+          "semantic_deduplication_engine_flag": 0.0,
+          "adversarial_screening_first": -9.111667,
+          "diagnostic_prior_065_vs_025": -11664.896667
+        }
+      },
+      "remediation": "Replaced inert syntactic dedup with AST-canonical dead-init semantic dedup (saved 1,503 ops/seed) and removed noisy memory_boost."
+    },
+    {
+      "id": "FAIL-05",
+      "phase": "Phase 4 (Autonomous Primitive Inventor Misses)",
+      "description": "In isolated single-shot Tier 3-4 frontier eval (base_seed=640999), dyn_adaptive_cusum failed within 780 ops; from empty library (0 primitives), seq_max_drawdown and grp_dist_weighted_val failed.",
+      "severity": "partial_search_failure",
+      "evidence": {
+        "dyn_adaptive_cusum_failed": true,
+        "empty_library_failures": [
+          {
+            "task_id": "seq_max_drawdown",
+            "domain": "sequential",
+            "starting_library_size": 0,
+            "solved_from_empty_library": false,
+            "ops": 1040,
+            "strategy": null,
+            "subprimitives_invented_count": 0,
+            "subprimitive_hashes": [],
+            "false_positive": false
+          },
+          {
+            "task_id": "grp_dist_weighted_val",
+            "domain": "graph",
+            "starting_library_size": 0,
+            "solved_from_empty_library": false,
+            "ops": 348,
+            "strategy": null,
+            "subprimitives_invented_count": 0,
+            "subprimitive_hashes": [],
+            "false_positive": false
+          }
+        ]
+      },
+      "remediation": "Preserved honestly; highlights that multi-stage tasks remain substantially easier when Tier 1-2 library prerequisites are inherited."
+    },
+    {
+      "id": "FAIL-06",
+      "phase": "Phase 3 (Category-D Boundary Tasks)",
+      "description": "All 6 external Category-D tasks (sorting, suffix_max, LIS DP, exact 2-hop graph count, median, poly mod 1009) are unreachable in Micro-IR v1 (0/6).",
+      "severity": "representation_boundary",
+      "evidence": [
+        {
+          "task_id": "ext_sorted_vec",
+          "domain": "sequential",
+          "out_type": "list",
+          "reachable_S1": false,
+          "reachable_S2_any12": false,
+          "reachable_S3_comp": false,
+          "frontier_category": "D_OUTSIDE_PROGRAM_SPACE",
+          "mathematical_solvability": "TRIVIALLY COMPUTABLE in general Python; outside ONLY the restricted Micro-IR v1 language.",
+          "proof_reason": "Requires comparison-based permutation/sorting (Omega(n log n) state); Micro-IR SEQ_SCAN has O(1) scalar accumulator and no array indexing/swapping."
+        },
+        {
+          "task_id": "ext_suffix_max",
+          "domain": "sequential",
+          "out_type": "list",
+          "reachable_S1": false,
+          "reachable_S2_any12": false,
+          "reachable_S3_comp": false,
+          "frontier_category": "D_OUTSIDE_PROGRAM_SPACE",
+          "mathematical_solvability": "TRIVIALLY COMPUTABLE in general Python; outside ONLY the restricted Micro-IR v1 language.",
+          "proof_reason": "Requires right-to-left (anti-causal) scan; Micro-IR SEQ_SCAN is strictly causal left-to-right (output[i] depends only on seq[0..i])."
+        },
+        {
+          "task_id": "ext_lis_length",
+          "domain": "sequential",
+          "out_type": "int",
+          "reachable_S1": false,
+          "reachable_S2_any12": false,
+          "reachable_S3_comp": false,
+          "frontier_category": "D_OUTSIDE_PROGRAM_SPACE",
+          "mathematical_solvability": "TRIVIALLY COMPUTABLE in general Python; outside ONLY the restricted Micro-IR v1 language.",
+          "proof_reason": "Requires dynamic programming over all prior indices j < i (O(n) state); Micro-IR SEQ_SCAN maintains a single scalar accumulator."
+        },
+        {
+          "task_id": "ext_two_hop_count",
+          "domain": "graph",
+          "out_type": "int",
+          "reachable_S1": false,
+          "reachable_S2_any12": false,
+          "reachable_S3_comp": false,
+          "frontier_category": "D_OUTSIDE_PROGRAM_SPACE",
+          "mathematical_solvability": "TRIVIALLY COMPUTABLE in general Python; outside ONLY the restricted Micro-IR v1 language.",
+          "proof_reason": "Requires counting nodes with exact distance == 2; Micro-IR FIXPOINT_EMITS only has (vec, max_finite, min_vec, sum_vec, count_pos) and graph combiners lack exact-distance equality filter."
+        },
+        {
+          "task_id": "ext_median_int",
+          "domain": "algebraic",
+          "out_type": "int",
+          "reachable_S1": false,
+          "reachable_S2_any12": false,
+          "reachable_S3_comp": false,
+          "frontier_category": "D_OUTSIDE_PROGRAM_SPACE",
+          "mathematical_solvability": "TRIVIALLY COMPUTABLE in general Python; outside ONLY the restricted Micro-IR v1 language.",
+          "proof_reason": "Order statistic requires O(n) memory / selection; single-pass O(1)-register SEQ_SCAN cannot compute exact median of arbitrary-length streams."
+        },
+        {
+          "task_id": "ext_poly_mod_1009",
+          "domain": "algebraic",
+          "out_type": "int",
+          "reachable_S1": false,
+          "reachable_S2_any12": false,
+          "reachable_S3_comp": false,
+          "frontier_category": "D_OUTSIDE_PROGRAM_SPACE",
+          "mathematical_solvability": "TRIVIALLY COMPUTABLE in general Python; outside ONLY the restricted Micro-IR v1 language.",
+          "proof_reason": "Requires prime modulus 1009, which is not in the fixed SEQ_STEP_TEMPLATES constants {97, 997} (representation vocabulary gap, not mathematical unsolvability)."
+        }
+      ],
+      "remediation": "Explicitly classified as Micro-IR language constraints, NOT mathematically unsolvable."
+    },
+    {
+      "id": "FAIL-07",
+      "phase": "Phase 7 (Preregistered Second-Order RSI Outcome)",
+      "description": "Preregistered RSI-SO-1 verdict = SECOND_ORDER_RSI_PARTIALLY_SUPPORTED. Exact checks: {'solve_diff_ge_sesoi_004': False, 'solve_ci95_low_gt_0': False, 'full_ops_ratio_le_115': True, 'zero_false_positives': True, 'cold_start_p_final_solve_ci_gt_0': True}. Any unmet preregistered criterion or generational saturation is preserved without post-hoc re-tuning.",
+      "severity": "confirmatory_verdict_record",
+      "evidence": {
+        "verdict": "SECOND_ORDER_RSI_PARTIALLY_SUPPORTED",
+        "H_SO": {
+          "final_solve": {
+            "n": 20,
+            "mean": 0.02,
+            "sd": 0.095758,
+            "se": 0.021412,
+            "t": 0.934,
+            "p_one_sided_approx": 0.17513943195373377,
+            "ci95_t": [
+              -0.024816,
+              0.064815
+            ],
+            "ci95_boot": [
+              -0.02,
+              0.061666
+            ],
+            "cohens_d": 0.2089,
+            "wins": 7,
+            "ties": 6,
+            "losses": 7
+          },
+          "pure_mech_gen4": {
+            "n": 20,
+            "mean": 0.022222,
+            "sd": 0.105717,
+            "se": 0.023639,
+            "t": 0.9401,
+            "p_one_sided_approx": 0.17359228399045565,
+            "ci95_t": [
+              -0.027254,
+              0.071699
+            ],
+            "ci95_boot": [
+              -0.022222,
+              0.066667
+            ],
+            "cohens_d": 0.2102,
+            "wins": 3,
+            "ties": 16,
+            "losses": 1
+          },
+          "cold_start_p_final_solve": {
+            "n": 20,
+            "mean": 0.077778,
+            "sd": 0.120104,
+            "se": 0.026856,
+            "t": 2.8961,
+            "p_one_sided_approx": 0.0018891730732824652,
+            "ci95_t": [
+              0.021568,
+              0.133987
+            ],
+            "ci95_boot": [
+              0.033333,
+              0.133333
+            ],
+            "cohens_d": 0.6476,
+            "wins": 7,
+            "ties": 13,
+            "losses": 0
+          },
+          "cold_start_p_final_gain": {
+            "n": 20,
+            "mean": 0.155136,
+            "sd": 0.162119,
+            "se": 0.036251,
+            "t": 4.2795,
+            "p_one_sided_approx": 9.364549075434426e-06,
+            "ci95_t": [
+              0.079263,
+              0.231009
+            ],
+            "ci95_boot": [
+              0.090753,
+              0.225673
+            ],
+            "cohens_d": 0.9569,
+            "wins": 16,
+            "ties": 4,
+            "losses": 0
+          },
+          "transfer": {
+            "n": 20,
+            "mean": 0.01,
+            "sd": 0.096791,
+            "se": 0.021643,
+            "t": 0.462,
+            "p_one_sided_approx": 0.32202547038088347,
+            "ci95_t": [
+              -0.035299,
+              0.055299
+            ],
+            "ci95_boot": [
+              -0.03,
+              0.055
+            ],
+            "cohens_d": 0.1033,
+            "wins": 6,
+            "ties": 8,
+            "losses": 6
+          },
+          "full_ops_ratio": 1.0856,
+          "checks": {
+            "solve_diff_ge_sesoi_004": false,
+            "solve_ci95_low_gt_0": false,
+            "full_ops_ratio_le_115": true,
+            "zero_false_positives": true,
+            "cold_start_p_final_solve_ci_gt_0": true
+          }
+        },
+        "gen_progression": {
+          "gen1_to_gen2_pure_mech": {
+            "n": 20,
+            "mean": -0.022222,
+            "sd": 0.127962,
+            "se": 0.028613,
+            "t": -0.7766,
+            "p_one_sided_approx": 0.7813150084797001,
+            "ci95_t": [
+              -0.08211,
+              0.037665
+            ],
+            "ci95_boot": [
+              -0.072222,
+              0.033333
+            ],
+            "cohens_d": -0.1737,
+            "wins": 5,
+            "ties": 6,
+            "losses": 9,
+            "supported_by_stopping_rule": false
+          },
+          "gen2_to_gen3_pure_mech": {
+            "n": 20,
+            "mean": 0.022222,
+            "sd": 0.127962,
+            "se": 0.028613,
+            "t": 0.7766,
+            "p_one_sided_approx": 0.2186843776774042,
+            "ci95_t": [
+              -0.037665,
+              0.08211
+            ],
+            "ci95_boot": [
+              -0.027778,
+              0.083333
+            ],
+            "cohens_d": 0.1737,
+            "wins": 6,
+            "ties": 8,
+            "losses": 6,
+            "supported_by_stopping_rule": false
+          },
+          "gen3_to_gen4_pure_mech": {
+            "n": 20,
+            "mean": 0.05,
+            "sd": 0.141811,
+            "se": 0.03171,
+            "t": 1.5768,
+            "p_one_sided_approx": 0.057422236548967664,
+            "ci95_t": [
+              -0.016369,
+              0.116369
+            ],
+            "ci95_boot": [
+              -0.016667,
+              0.111111
+            ],
+            "cohens_d": 0.3526,
+            "wins": 12,
+            "ties": 5,
+            "losses": 3,
+            "supported_by_stopping_rule": false
+          }
+        }
+      },
+      "remediation": "Reported verbatim per preregistered decision and stopping rules; 0 external replications."
+    },
+    {
+      "id": "FAIL-08",
+      "phase": "Phase 10 (Independent External Replication)",
+      "description": "Zero independent third-party external replications have been executed for this mission package.",
+      "severity": "epistemic_limit",
+      "evidence": {
+        "external_replications": 0
+      },
+      "remediation": "Standalone zero-CAIN-import verifier and reproduction package published so any third party can audit and replicate."
+    }
+  ]
+}

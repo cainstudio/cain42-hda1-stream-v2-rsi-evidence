@@ -1,0 +1,22 @@
+{
+  "schema": "cain42.environment.v1",
+  "generated_at": "2026-12-11T23:25:33Z",
+  "git_head": "dc823b16d756cafc8ab3cb05fb1ca7b3fac17776",
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "cpu_count": 8,
+  "frozen_hda1_prereg_sha256": "9bb37913dc7330d7c60b8108318cf4308dbf97a66d157bf35478a292a4cf06d6",
+  "rsi_so1_prereg_sha256": "638b84a8bbd7a9a96cd55e123220950435496299d602b1cf2078d3b910d75744",
+  "source_code_sha256": {
+    "__init__.py": "39276d0b22e65a27c67a1c0cf2a4f48fe7e56b9e7679d933fb409243f869fd94",
+    "phase11_build_deliverables.py": "1da7d7f073c2fdd96844588a51fbaf801b1f96421add189775c6aaca6c5913ae",
+    "phase1_2_forensics.py": "bde662fa50e8b13db19e55f1d4ab574c621ad0bd69312a27e08786e3fc3120bc",
+    "phase3_frontier.py": "12f5eece51058fdda446f6ca188e78c7e9a296761007f9668da208083f7b5efd",
+    "phase4_inventor_eval.py": "384e56b0e4d10d082c0816f64147cfc034d40cf0be0fa2b063c6c22ff23341cc",
+    "phase5_stream_v2_eval.py": "ec6735dc6517a8112cecd9483e6d3c9b079a3ba0c77c91b757914a1dcc658c6d",
+    "primitive_inventor.py": "562ed156c8a28234de74864d2dab39dd5f97d089fa07cffe0b5c870736bc2d37",
+    "second_order_rsi.py": "0f5adce3ee6da6c59d59e8196b76c7588e1499bab6f64cfb307225d1ff4b6377",
+    "stream_v2.py": "fa771815e9ce7c493e257f9d7e6a3186bfb3f26fc9070bd638ac1e7efd5959df",
+    "verify_mission_offline.py": "04686d6f0660e35aee90e859d33e580fcf46c31a3b5432f059dfaa1c946f6d79"
+  }
+}

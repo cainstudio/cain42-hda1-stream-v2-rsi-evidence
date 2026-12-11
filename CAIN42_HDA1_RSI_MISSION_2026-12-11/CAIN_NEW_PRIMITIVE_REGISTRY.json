@@ -1,0 +1,1349 @@
+{
+  "schema": "cain42.primitive_registry.v1",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "generated_at": "2026-12-11T23:04:40Z",
+  "total_verified_novel_primitives": 19,
+  "all_passed_antiwrapper_and_v0_novelty_gate": true,
+  "all_passed_boundary_stress": true,
+  "previously_unreachable_tasks_unlocked": [
+    "alg_poly_drawdown",
+    "grp_cc_span",
+    "seq_prefix_range_span",
+    "dyn_shock_persistence_max"
+  ],
+  "primitives": [
+    {
+      "id": "prim_alg_p4_cb1f9b3e",
+      "version": "1.0.0",
+      "domain": "algebraic",
+      "out_type": "int",
+      "origin_strategy": "canonical_single_stage",
+      "discovered_on_task": "alg_sum_sq_diff",
+      "gen_discovered": 3,
+      "parent_primitives": [],
+      "program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "if_pos_idx",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                "acc",
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "sub",
+                      "args": [
+                        "x",
+                        "prev_x"
+                      ]
+                    },
+                    {
+                      "op": "sub",
+                      "args": [
+                        "x",
+                        "prev_x"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "acc"
+          ]
+        },
+        "emit": "max_vec",
+        "family_tag": "poly",
+        "step_tag": "sq_diff_sum"
+      },
+      "program_hash": "cb1f9b3e399d2e82",
+      "program_sha256": "cb1f9b3e399d2e8269b1a8d28b7b9f1d5fda190148634c2841bef28f963bd664",
+      "behavioral_sig": "a4b27242f56284ac98250490",
+      "ast_size": 22,
+      "discovery_ops": 31,
+      "validation_ops": 11,
+      "boundary_check": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 116.84
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "empty_input_returns_zero_or_empty"
+      ],
+      "composition_compatible": true,
+      "unlocked_tasks": [
+        "alg_sum_sq_diff"
+      ],
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      },
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "verified_autonomous_invention",
+          "gen": 3
+        }
+      ]
+    },
+    {
+      "id": "prim_alg_p4_b66a0e3d",
+      "version": "1.0.0",
+      "domain": "algebraic",
+      "out_type": "int",
+      "origin_strategy": "canonical_single_stage",
+      "discovered_on_task": "alg_prefix_shifted_max",
+      "gen_discovered": 3,
+      "parent_primitives": [],
+      "program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "add",
+          "args": [
+            "acc",
+            {
+              "op": "sub",
+              "args": [
+                "x",
+                "p"
+              ]
+            }
+          ]
+        },
+        "emit": "max_vec",
+        "family_tag": "accum",
+        "step_tag": "add_p"
+      },
+      "program_hash": "b66a0e3dbe66d583",
+      "program_sha256": "b66a0e3dbe66d583552231d4833938ed3b82108c3fe5cf2a878f053d255287d8",
+      "behavioral_sig": "6b60308ea132cbf2b47e672d",
+      "ast_size": 13,
+      "discovery_ops": 47,
+      "validation_ops": 11,
+      "boundary_check": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 57.85
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "empty_input_returns_zero_or_empty"
+      ],
+      "composition_compatible": true,
+      "unlocked_tasks": [
+        "alg_prefix_shifted_max"
+      ],
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      },
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "verified_autonomous_invention",
+          "gen": 3
+        }
+      ]
+    },
+    {
+      "id": "inv_alg_g3_5e0967f0",
+      "version": "1.0.0",
+      "domain": "algebraic",
+      "out_type": "list",
+      "origin_strategy": "subgoal_list_primitive_invention",
+      "discovered_on_task": "alg_poly_drawdown",
+      "gen_discovered": 3,
+      "parent_primitives": [
+        "v2_seq_g2_024_722c09"
+      ],
+      "program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "mod",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    "acc",
+                    "p"
+                  ]
+                },
+                "x"
+              ]
+            },
+            97
+          ]
+        },
+        "emit": "vec",
+        "family_tag": "poly",
+        "step_tag": "horner_97"
+      },
+      "program_hash": "5e0967f0b87f3c4b",
+      "program_sha256": "5e0967f0b87f3c4b9566c78930e1c03014e9d7cdb4ae74366f4af81debf46898",
+      "behavioral_sig": "9ce537d11a183271973d17fd",
+      "ast_size": 16,
+      "discovery_ops": 33,
+      "validation_ops": 0,
+      "boundary_check": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 79.68
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "empty_input_returns_zero_or_empty"
+      ],
+      "composition_compatible": true,
+      "transfer_results": {},
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "initial_verified_invention",
+          "gen": 3
+        }
+      ],
+      "unlocked_tasks": [
+        "alg_poly_drawdown"
+      ],
+      "composition_verified": true,
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      }
+    },
+    {
+      "id": "prim_alg_p4_4c3a8e18",
+      "version": "1.0.0",
+      "domain": "algebraic",
+      "out_type": "int",
+      "origin_strategy": "multistage_primitive_promotion",
+      "discovered_on_task": "alg_poly_drawdown",
+      "gen_discovered": 3,
+      "parent_primitives": [
+        "inv_alg_g3_5e0967f0"
+      ],
+      "program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "mod",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      "acc",
+                      "p"
+                    ]
+                  },
+                  "x"
+                ]
+              },
+              97
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "poly",
+          "step_tag": "horner_97"
+        },
+        "combiner": "pipe_direct",
+        "stage2": {
+          "kind": "TWO_STAGE_COMP",
+          "stage1": {
+            "kind": "SEQ_SCAN",
+            "init": "first_x",
+            "step_ast": {
+              "op": "max",
+              "args": [
+                "acc",
+                "x"
+              ]
+            },
+            "emit": "vec",
+            "family_tag": "accum",
+            "step_tag": "max"
+          },
+          "combiner": "emit_max_z_minus_x"
+        }
+      },
+      "program_hash": "4c3a8e18af6c3740",
+      "program_sha256": "4c3a8e18af6c37408f2d6392f515bce5d95b565cfec3ca1d0eb9a4025f189514",
+      "behavioral_sig": "715e10f4104c452a5674d7b0",
+      "ast_size": 32,
+      "discovery_ops": 566,
+      "validation_ops": 11,
+      "boundary_check": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 131.97
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "empty_input_returns_zero_or_empty"
+      ],
+      "composition_compatible": true,
+      "unlocked_tasks": [
+        "alg_poly_drawdown"
+      ],
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      },
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "verified_autonomous_invention",
+          "gen": 3
+        }
+      ]
+    },
+    {
+      "id": "prim_alg_p4_37da0ff4",
+      "version": "1.0.0",
+      "domain": "algebraic",
+      "out_type": "int",
+      "origin_strategy": "canonical_single_stage",
+      "discovered_on_task": "alg_clipped_rec_sum",
+      "gen_discovered": 3,
+      "parent_primitives": [],
+      "program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "max",
+          "args": [
+            0,
+            {
+              "op": "sub",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    "acc",
+                    "x"
+                  ]
+                },
+                "p"
+              ]
+            }
+          ]
+        },
+        "emit": "sum_vec",
+        "family_tag": "cond_run",
+        "step_tag": "cusum_p"
+      },
+      "program_hash": "37da0ff4066ec4b9",
+      "program_sha256": "37da0ff4066ec4b9b99723f44f3c508b5d56d4d434ec44e404b6a22ed3022359",
+      "behavioral_sig": "1a6d48521646652d94d012d1",
+      "ast_size": 16,
+      "discovery_ops": 233,
+      "validation_ops": 11,
+      "boundary_check": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 81.65
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "empty_input_returns_zero_or_empty"
+      ],
+      "composition_compatible": true,
+      "unlocked_tasks": [
+        "alg_clipped_rec_sum"
+      ],
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      },
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "verified_autonomous_invention",
+          "gen": 3
+        }
+      ]
+    },
+    {
+      "id": "prim_gra_p4_9dd2aaaf",
+      "version": "1.0.0",
+      "domain": "graph",
+      "out_type": "int",
+      "origin_strategy": "cached_direct_combinator",
+      "discovered_on_task": "grp_reachable_val_sum",
+      "gen_discovered": 3,
+      "parent_primitives": [],
+      "program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "FIXPOINT_ITER",
+          "init": "src_1_else_0",
+          "agg": "nbr_max",
+          "relax": "max_self_agg",
+          "emit": "vec"
+        },
+        "combiner": "emit_mask_sum_vals"
+      },
+      "program_hash": "9dd2aaafa2c983d0",
+      "program_sha256": "9dd2aaafa2c983d0ea00d8655a832475d3d0143f0c5cea221c4613f07385c744",
+      "behavioral_sig": "ca8dd887725f6f83f6b96f32",
+      "ast_size": 9,
+      "discovery_ops": 19,
+      "validation_ops": 11,
+      "boundary_check": {
+        "cases_total": 4,
+        "cases_passed": 4,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 245.21
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "domain_mismatch_outside_graph"
+      ],
+      "composition_compatible": true,
+      "unlocked_tasks": [
+        "grp_reachable_val_sum"
+      ],
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      },
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "verified_autonomous_invention",
+          "gen": 3
+        }
+      ]
+    },
+    {
+      "id": "prim_gra_p4_2f7f33e6",
+      "version": "1.0.0",
+      "domain": "graph",
+      "out_type": "int",
+      "origin_strategy": "cached_direct_combinator",
+      "discovered_on_task": "grp_dist_weighted_val",
+      "gen_discovered": 3,
+      "parent_primitives": [],
+      "program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "FIXPOINT_ITER",
+          "init": "src_0_else_99",
+          "agg": "nbr_min",
+          "relax": "min_self_agg_plus1",
+          "emit": "vec"
+        },
+        "combiner": "emit_weighted_vals"
+      },
+      "program_hash": "2f7f33e60c1db385",
+      "program_sha256": "2f7f33e60c1db385f4409fb7a011a736860362b2d4698a1fbcd63c96fadfd500",
+      "behavioral_sig": "d769d06ce6f135ed86ce3d83",
+      "ast_size": 9,
+      "discovery_ops": 19,
+      "validation_ops": 11,
+      "boundary_check": {
+        "cases_total": 4,
+        "cases_passed": 4,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 245.86
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "domain_mismatch_outside_graph"
+      ],
+      "composition_compatible": true,
+      "unlocked_tasks": [
+        "grp_dist_weighted_val"
+      ],
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      },
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "verified_autonomous_invention",
+          "gen": 3
+        }
+      ]
+    },
+    {
+      "id": "inv_gra_g3_d99312eb",
+      "version": "1.0.0",
+      "domain": "graph",
+      "out_type": "list",
+      "origin_strategy": "semantic_decomposition_subprimitive",
+      "discovered_on_task": "grp_cc_span",
+      "gen_discovered": 3,
+      "parent_primitives": [
+        "v2_gra_g1_009_3d1330"
+      ],
+      "program": {
+        "kind": "FIXPOINT_ITER",
+        "init": "node_val",
+        "agg": "nbr_min",
+        "relax": "min_self_agg",
+        "emit": "vec"
+      },
+      "program_hash": "d99312eb76cf639f",
+      "program_sha256": "d99312eb76cf639f2e62a3935084d3edb0a882084132119c4263d5c4d0a349e1",
+      "behavioral_sig": "2cf4645674d0e394e76ea07e",
+      "ast_size": 6,
+      "discovery_ops": 222,
+      "validation_ops": 0,
+      "boundary_check": {
+        "cases_total": 4,
+        "cases_passed": 4,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 219.23
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "domain_mismatch_outside_graph"
+      ],
+      "composition_compatible": true,
+      "transfer_results": {},
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "initial_verified_invention",
+          "gen": 3
+        }
+      ],
+      "unlocked_tasks": [
+        "grp_cc_span"
+      ],
+      "composition_verified": true,
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      }
+    },
+    {
+      "id": "prim_gra_p4_a34951f0",
+      "version": "1.0.0",
+      "domain": "graph",
+      "out_type": "list",
+      "origin_strategy": "semantic_decomposition",
+      "discovered_on_task": "grp_cc_span",
+      "gen_discovered": 3,
+      "parent_primitives": [
+        "inv_gra_g3_d99312eb"
+      ],
+      "program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "FIXPOINT_ITER",
+          "init": "node_val",
+          "agg": "nbr_max",
+          "relax": "max_self_agg",
+          "emit": "vec"
+        },
+        "stage1b": {
+          "kind": "FIXPOINT_ITER",
+          "init": "node_val",
+          "agg": "nbr_min",
+          "relax": "min_self_agg",
+          "emit": "vec"
+        },
+        "combiner": "emit_diff_two_prims"
+      },
+      "program_hash": "a34951f0a7296a53",
+      "program_sha256": "a34951f0a7296a53d4dabaf907e12126bf12f596d31df59a89394350576d7e2c",
+      "behavioral_sig": "2561ea6369b957eb4edcb271",
+      "ast_size": 15,
+      "discovery_ops": 286,
+      "validation_ops": 11,
+      "boundary_check": {
+        "cases_total": 4,
+        "cases_passed": 4,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 468.89
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "domain_mismatch_outside_graph"
+      ],
+      "composition_compatible": true,
+      "unlocked_tasks": [
+        "grp_cc_span"
+      ],
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      },
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "verified_autonomous_invention",
+          "gen": 3
+        }
+      ]
+    },
+    {
+      "id": "prim_gra_p4_8dcfed99",
+      "version": "1.0.0",
+      "domain": "graph",
+      "out_type": "int",
+      "origin_strategy": "cached_direct_combinator",
+      "discovered_on_task": "grp_far_nodes_max",
+      "gen_discovered": 3,
+      "parent_primitives": [],
+      "program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "FIXPOINT_ITER",
+          "init": "src_0_else_99",
+          "agg": "nbr_min",
+          "relax": "min_self_agg_plus1",
+          "emit": "vec"
+        },
+        "combiner": "emit_ge3_max_vals"
+      },
+      "program_hash": "8dcfed99df1cfa87",
+      "program_sha256": "8dcfed99df1cfa87e29e9ed164fdd746fd539b03d0cc0491a166c5acaab71768",
+      "behavioral_sig": "ee8ac12abc2217085c75f0c8",
+      "ast_size": 9,
+      "discovery_ops": 21,
+      "validation_ops": 11,
+      "boundary_check": {
+        "cases_total": 4,
+        "cases_passed": 4,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 243.54
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "domain_mismatch_outside_graph"
+      ],
+      "composition_compatible": true,
+      "unlocked_tasks": [
+        "grp_far_nodes_max"
+      ],
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      },
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "verified_autonomous_invention",
+          "gen": 3
+        }
+      ]
+    },
+    {
+      "id": "prim_seq_p4_ce375304",
+      "version": "1.0.0",
+      "domain": "sequential",
+      "out_type": "int",
+      "origin_strategy": "canonical_single_stage",
+      "discovered_on_task": "seq_window_k_max_sum",
+      "gen_discovered": 3,
+      "parent_primitives": [],
+      "program": {
+        "kind": "WINDOW_REDUCE",
+        "win_mode": "param_k",
+        "agg": "sum",
+        "emit": "max_vec"
+      },
+      "program_hash": "ce375304f49c4960",
+      "program_sha256": "ce375304f49c4960f34cebb05bc5ce7a5968236871ce487abf4978d09eeb6728",
+      "behavioral_sig": "ca6bb7818104ef9443051c1f",
+      "ast_size": 5,
+      "discovery_ops": 169,
+      "validation_ops": 11,
+      "boundary_check": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 14.24
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "empty_input_returns_zero_or_empty"
+      ],
+      "composition_compatible": true,
+      "unlocked_tasks": [
+        "seq_window_k_max_sum"
+      ],
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      },
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "verified_autonomous_invention",
+          "gen": 3
+        }
+      ]
+    },
+    {
+      "id": "inv_seq_g3_920347c8",
+      "version": "1.0.0",
+      "domain": "sequential",
+      "out_type": "list",
+      "origin_strategy": "semantic_decomposition_subprimitive",
+      "discovered_on_task": "seq_prefix_range_span",
+      "gen_discovered": 3,
+      "parent_primitives": [
+        "v2_seq_g1_013_945fbb"
+      ],
+      "program": {
+        "kind": "SEQ_SCAN",
+        "init": "first_x",
+        "step_ast": {
+          "op": "min",
+          "args": [
+            "acc",
+            "x"
+          ]
+        },
+        "emit": "vec",
+        "family_tag": "accum",
+        "step_tag": "min"
+      },
+      "program_hash": "920347c835c6e607",
+      "program_sha256": "920347c835c6e6077a1951e9229fa7664f198f86edf6be668af4c3913ced422d",
+      "behavioral_sig": "4e2988c2e94ac1f523ac9ac2",
+      "ast_size": 10,
+      "discovery_ops": 177,
+      "validation_ops": 0,
+      "boundary_check": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 45.86
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "empty_input_returns_zero_or_empty"
+      ],
+      "composition_compatible": true,
+      "transfer_results": {},
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "initial_verified_invention",
+          "gen": 3
+        }
+      ],
+      "unlocked_tasks": [
+        "seq_prefix_range_span"
+      ],
+      "composition_verified": true,
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      }
+    },
+    {
+      "id": "prim_seq_p4_07664926",
+      "version": "1.0.0",
+      "domain": "sequential",
+      "out_type": "list",
+      "origin_strategy": "semantic_decomposition",
+      "discovered_on_task": "seq_prefix_range_span",
+      "gen_discovered": 3,
+      "parent_primitives": [
+        "inv_seq_g3_920347c8"
+      ],
+      "program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "SEQ_SCAN",
+          "init": "first_x",
+          "step_ast": {
+            "op": "max",
+            "args": [
+              "acc",
+              "x"
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "accum",
+          "step_tag": "max"
+        },
+        "stage1b": {
+          "kind": "SEQ_SCAN",
+          "init": "first_x",
+          "step_ast": {
+            "op": "min",
+            "args": [
+              "acc",
+              "x"
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "accum",
+          "step_tag": "min"
+        },
+        "combiner": "emit_diff_two_prims"
+      },
+      "program_hash": "07664926b3af49f2",
+      "program_sha256": "07664926b3af49f269d3fc92b3a7d84324ec8245560024c177722826c49270f4",
+      "behavioral_sig": "08f018b269440cdc487c5336",
+      "ast_size": 23,
+      "discovery_ops": 652,
+      "validation_ops": 11,
+      "boundary_check": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 102.4
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "empty_input_returns_zero_or_empty"
+      ],
+      "composition_compatible": true,
+      "unlocked_tasks": [
+        "seq_prefix_range_span"
+      ],
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      },
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "verified_autonomous_invention",
+          "gen": 3
+        }
+      ]
+    },
+    {
+      "id": "prim_seq_p4_69b17796",
+      "version": "1.0.0",
+      "domain": "sequential",
+      "out_type": "int",
+      "origin_strategy": "cached_piped_stage2",
+      "discovered_on_task": "seq_longest_above_half_rmax",
+      "gen_discovered": 3,
+      "parent_primitives": [],
+      "program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "SEQ_SCAN",
+          "init": "first_x",
+          "step_ast": {
+            "op": "max",
+            "args": [
+              "acc",
+              "x"
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "accum",
+          "step_tag": "max"
+        },
+        "combiner": "pipe_above_half_z",
+        "stage2": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "if_gt",
+            "args": [
+              "x",
+              "p",
+              {
+                "op": "add",
+                "args": [
+                  "acc",
+                  1
+                ]
+              },
+              0
+            ]
+          },
+          "emit": "max_vec",
+          "family_tag": "cond_run",
+          "step_tag": "debounce_gt_p"
+        }
+      },
+      "program_hash": "69b17796b474d9f4",
+      "program_sha256": "69b17796b474d9f4ad77128d89a63fe7cff2277c79289413caa45970a47af4bd",
+      "behavioral_sig": "c505521319074563499d78f7",
+      "ast_size": 28,
+      "discovery_ops": 518,
+      "validation_ops": 12,
+      "boundary_check": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 113.76
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "empty_input_returns_zero_or_empty"
+      ],
+      "composition_compatible": true,
+      "unlocked_tasks": [
+        "seq_longest_above_half_rmax"
+      ],
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      },
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "verified_autonomous_invention",
+          "gen": 3
+        }
+      ]
+    },
+    {
+      "id": "prim_dyn_p4_f9577eb6",
+      "version": "1.0.0",
+      "domain": "dynamic",
+      "out_type": "list",
+      "origin_strategy": "cached_direct_combinator",
+      "discovered_on_task": "dyn_ewma_residual_abs",
+      "gen_discovered": 3,
+      "parent_primitives": [],
+      "program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "if_pos_idx",
+            "args": [
+              {
+                "op": "floordiv",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          "acc",
+                          {
+                            "op": "sub",
+                            "args": [
+                              100,
+                              "p"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          "x",
+                          "p"
+                        ]
+                      }
+                    ]
+                  },
+                  100
+                ]
+              },
+              "x"
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "adaptive",
+          "step_tag": "ewma_100"
+        },
+        "combiner": "emit_abs_x_minus_z"
+      },
+      "program_hash": "f9577eb68aaad6be",
+      "program_sha256": "f9577eb68aaad6bee99a98963dd15c5e1aef6cdbdcceda5651b0f07c8879f201",
+      "behavioral_sig": "8052946d04b9d8846843354b",
+      "ast_size": 28,
+      "discovery_ops": 20,
+      "validation_ops": 11,
+      "boundary_check": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 139.17
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "empty_input_returns_zero_or_empty"
+      ],
+      "composition_compatible": true,
+      "unlocked_tasks": [
+        "dyn_ewma_residual_abs"
+      ],
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      },
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "verified_autonomous_invention",
+          "gen": 3
+        }
+      ]
+    },
+    {
+      "id": "prim_dyn_p4_c42bd876",
+      "version": "1.0.0",
+      "domain": "dynamic",
+      "out_type": "int",
+      "origin_strategy": "cached_piped_stage2",
+      "discovered_on_task": "dyn_regime_switch_count",
+      "gen_discovered": 3,
+      "parent_primitives": [],
+      "program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "if_ge",
+            "args": [
+              "x",
+              "p",
+              1,
+              {
+                "op": "if_ge",
+                "args": [
+                  {
+                    "op": "neg",
+                    "args": [
+                      "p"
+                    ]
+                  },
+                  "x",
+                  0,
+                  "acc"
+                ]
+              }
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "adaptive",
+          "step_tag": "hysteresis"
+        },
+        "combiner": "pipe_direct",
+        "stage2": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "if_pos_idx",
+            "args": [
+              {
+                "op": "if_neq",
+                "args": [
+                  "x",
+                  "prev_x",
+                  {
+                    "op": "add",
+                    "args": [
+                      "acc",
+                      1
+                    ]
+                  },
+                  "acc"
+                ]
+              },
+              0
+            ]
+          },
+          "emit": "max_vec",
+          "family_tag": "cond_run",
+          "step_tag": "count_changes"
+        }
+      },
+      "program_hash": "c42bd876a46ac53e",
+      "program_sha256": "c42bd876a46ac53e5db4aee521a90df6e0df22374893281f73781a58c6458131",
+      "behavioral_sig": "a6b041e875fa71dba77f4acf",
+      "ast_size": 40,
+      "discovery_ops": 352,
+      "validation_ops": 11,
+      "boundary_check": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 180.43
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "empty_input_returns_zero_or_empty"
+      ],
+      "composition_compatible": true,
+      "unlocked_tasks": [
+        "dyn_regime_switch_count"
+      ],
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      },
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "verified_autonomous_invention",
+          "gen": 3
+        }
+      ]
+    },
+    {
+      "id": "prim_dyn_p4_e72920cd",
+      "version": "1.0.0",
+      "domain": "dynamic",
+      "out_type": "int",
+      "origin_strategy": "cached_piped_stage2",
+      "discovered_on_task": "dyn_shock_persistence_max",
+      "gen_discovered": 3,
+      "parent_primitives": [],
+      "program": {
+        "kind": "TWO_STAGE_COMP",
+        "stage1": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "if_pos_idx",
+            "args": [
+              {
+                "op": "floordiv",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          "acc",
+                          {
+                            "op": "sub",
+                            "args": [
+                              100,
+                              "p"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          "x",
+                          "p"
+                        ]
+                      }
+                    ]
+                  },
+                  100
+                ]
+              },
+              "x"
+            ]
+          },
+          "emit": "vec",
+          "family_tag": "adaptive",
+          "step_tag": "ewma_100"
+        },
+        "combiner": "pipe_x_minus_z",
+        "stage2": {
+          "kind": "SEQ_SCAN",
+          "init": "const_0",
+          "step_ast": {
+            "op": "if_gt",
+            "args": [
+              "x",
+              "p",
+              {
+                "op": "add",
+                "args": [
+                  "acc",
+                  1
+                ]
+              },
+              0
+            ]
+          },
+          "emit": "max_vec",
+          "family_tag": "cond_run",
+          "step_tag": "debounce_gt_p"
+        }
+      },
+      "program_hash": "e72920cdb1407ff8",
+      "program_sha256": "e72920cdb1407ff8d4883ff28e82d3e3437404bef3499f60d088d0b1ff52d974",
+      "behavioral_sig": "0543c3d561100f4e7365153c",
+      "ast_size": 43,
+      "discovery_ops": 509,
+      "validation_ops": 43,
+      "boundary_check": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 200.69
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "empty_input_returns_zero_or_empty"
+      ],
+      "composition_compatible": true,
+      "unlocked_tasks": [
+        "dyn_shock_persistence_max"
+      ],
+      "transfer_performance": {
+        "fresh_unseen_retest": true
+      },
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "verified_autonomous_invention",
+          "gen": 3
+        }
+      ]
+    },
+    {
+      "id": "inv_gra_g3_7148b102",
+      "version": "1.0.0",
+      "domain": "graph",
+      "out_type": "list",
+      "origin_strategy": "subgoal_list_primitive_invention",
+      "discovered_on_task": "grp_far_nodes_max",
+      "gen_discovered": 3,
+      "parent_primitives": [],
+      "program": {
+        "kind": "FIXPOINT_ITER",
+        "init": "src_0_else_99",
+        "agg": "nbr_min",
+        "relax": "min_self_agg_plus1",
+        "emit": "vec"
+      },
+      "program_hash": "7148b102262da190",
+      "program_sha256": "7148b102262da190b565022136863265f235685d9a58c7ae252067b375aa03a0",
+      "behavioral_sig": "b8791dba6cfa78bc5e1ae656",
+      "ast_size": 6,
+      "discovery_ops": 104,
+      "validation_ops": 0,
+      "boundary_check": {
+        "cases_total": 4,
+        "cases_passed": 4,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 239.92
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "domain_mismatch_outside_graph"
+      ],
+      "composition_compatible": true,
+      "transfer_results": {},
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "initial_verified_invention",
+          "gen": 3
+        }
+      ],
+      "unlocked_tasks": [
+        "grp_far_nodes_max"
+      ],
+      "composition_verified": true
+    },
+    {
+      "id": "inv_dyn_g3_f8399c30",
+      "version": "1.0.0",
+      "domain": "dynamic",
+      "out_type": "list",
+      "origin_strategy": "subgoal_list_primitive_invention",
+      "discovered_on_task": "dyn_ewma_residual_abs",
+      "gen_discovered": 3,
+      "parent_primitives": [],
+      "program": {
+        "kind": "SEQ_SCAN",
+        "init": "const_0",
+        "step_ast": {
+          "op": "if_pos_idx",
+          "args": [
+            {
+              "op": "floordiv",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        "acc",
+                        {
+                          "op": "sub",
+                          "args": [
+                            100,
+                            "p"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        "x",
+                        "p"
+                      ]
+                    }
+                  ]
+                },
+                100
+              ]
+            },
+            "x"
+          ]
+        },
+        "emit": "vec",
+        "family_tag": "adaptive",
+        "step_tag": "ewma_100"
+      },
+      "program_hash": "f8399c303fdddbc5",
+      "program_sha256": "f8399c303fdddbc5a7abb2a67bdcfc6831e1c71d9662fb1536f4fa4c9710c4d3",
+      "behavioral_sig": "c03b87f806faac06090eb014",
+      "ast_size": 25,
+      "discovery_ops": 33,
+      "validation_ops": 0,
+      "boundary_check": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 131.43
+      },
+      "known_failure_conditions": [
+        "integer_overflow_above_1e12",
+        "empty_input_returns_zero_or_empty"
+      ],
+      "composition_compatible": true,
+      "transfer_results": {},
+      "version_history": [
+        {
+          "version": "1.0.0",
+          "event": "initial_verified_invention",
+          "gen": 3
+        }
+      ],
+      "unlocked_tasks": [
+        "dyn_ewma_residual_abs"
+      ],
+      "composition_verified": true
+    }
+  ]
+}

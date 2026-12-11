@@ -1,0 +1,539 @@
+{
+  "schema": "cain42.primitive_validation_results.v1",
+  "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+  "generated_at": "2026-12-11T23:04:40Z",
+  "wall_seconds": 12.31,
+  "strategies_implemented": [
+    "canonical_program_synthesis",
+    "semantic_decomposition",
+    "cegis_counterexample_synthesis",
+    "search_space_quotienting",
+    "multistage_primitive_promotion",
+    "algorithmic_schema_abstraction",
+    "representation_discovery",
+    "subgoal_list_primitive_invention"
+  ],
+  "tier34_frontier_summary": {
+    "total_tested": 15,
+    "solved_without_inventor": 11,
+    "solved_with_inventor": 14,
+    "unlocked_by_inventor": [
+      "alg_poly_drawdown",
+      "grp_cc_span",
+      "seq_prefix_range_span"
+    ],
+    "previously_unreachable_unlocked": [
+      "alg_poly_drawdown",
+      "grp_cc_span",
+      "seq_prefix_range_span",
+      "dyn_shock_persistence_max"
+    ],
+    "fresh_unseen_retest_pass_rate": 0.9333,
+    "false_positives": 0,
+    "mean_ops_with_inventor": 281.47
+  },
+  "empty_library_subgoal_invention_tests": [
+    {
+      "task_id": "seq_max_drawdown",
+      "domain": "sequential",
+      "starting_library_size": 0,
+      "solved_from_empty_library": false,
+      "ops": 1040,
+      "strategy": null,
+      "subprimitives_invented_count": 0,
+      "subprimitive_hashes": [],
+      "false_positive": false
+    },
+    {
+      "task_id": "grp_dist_weighted_val",
+      "domain": "graph",
+      "starting_library_size": 0,
+      "solved_from_empty_library": false,
+      "ops": 348,
+      "strategy": null,
+      "subprimitives_invented_count": 0,
+      "subprimitive_hashes": [],
+      "false_positive": false
+    },
+    {
+      "task_id": "grp_far_nodes_max",
+      "domain": "graph",
+      "starting_library_size": 0,
+      "solved_from_empty_library": true,
+      "ops": 344,
+      "strategy": "subgoal_stage1_direct",
+      "subprimitives_invented_count": 1,
+      "subprimitive_hashes": [
+        "7148b102262da190"
+      ],
+      "false_positive": false
+    },
+    {
+      "task_id": "dyn_ewma_residual_abs",
+      "domain": "dynamic",
+      "starting_library_size": 0,
+      "solved_from_empty_library": true,
+      "ops": 154,
+      "strategy": "subgoal_stage1_direct",
+      "subprimitives_invented_count": 1,
+      "subprimitive_hashes": [
+        "f8399c303fdddbc5"
+      ],
+      "false_positive": false
+    }
+  ],
+  "six_seed_end_to_end_summary": {
+    "seeds": [
+      640001,
+      640132,
+      640263,
+      640394,
+      640525,
+      640656
+    ],
+    "mean_solve_rate": 0.9944,
+    "mean_tier34_rate": 0.9861,
+    "mean_transfer_rate": 0.8833,
+    "mean_full_ops": 14820.7,
+    "total_false_positives": 0,
+    "strategy_win_counts": {
+      "canonical_single_stage": 116,
+      "subgoal_stage1_direct": 2,
+      "semantic_decomposition": 9,
+      "cached_direct_combinator": 17,
+      "multistage_primitive_promotion": 4,
+      "canonical_single_stage_tail": 1,
+      "cached_piped_stage2": 2
+    }
+  },
+  "per_task_validation": [
+    {
+      "task_id": "alg_sum_sq_diff",
+      "domain": "algebraic",
+      "tier": 3,
+      "was_previously_unreachable_by_human_and_ai_sg": false,
+      "solved_without_inventor": true,
+      "ops_without_inventor": 22,
+      "solved_with_inventor": true,
+      "ops_with_inventor": 31,
+      "unlocked_by_inventor": false,
+      "winning_strategy": "canonical_single_stage",
+      "false_positive": false,
+      "fresh_unseen_retest_passed": true,
+      "boundary_stress": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 116.84
+      },
+      "new_subprimitives_invented": [],
+      "program_hash": "cb1f9b3e399d2e82"
+    },
+    {
+      "task_id": "alg_prefix_shifted_max",
+      "domain": "algebraic",
+      "tier": 3,
+      "was_previously_unreachable_by_human_and_ai_sg": false,
+      "solved_without_inventor": true,
+      "ops_without_inventor": 76,
+      "solved_with_inventor": true,
+      "ops_with_inventor": 47,
+      "unlocked_by_inventor": false,
+      "winning_strategy": "canonical_single_stage",
+      "false_positive": false,
+      "fresh_unseen_retest_passed": true,
+      "boundary_stress": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 57.85
+      },
+      "new_subprimitives_invented": [],
+      "program_hash": "b66a0e3dbe66d583"
+    },
+    {
+      "task_id": "alg_poly_drawdown",
+      "domain": "algebraic",
+      "tier": 4,
+      "was_previously_unreachable_by_human_and_ai_sg": true,
+      "solved_without_inventor": false,
+      "ops_without_inventor": 780,
+      "solved_with_inventor": true,
+      "ops_with_inventor": 566,
+      "unlocked_by_inventor": true,
+      "winning_strategy": "multistage_primitive_promotion",
+      "false_positive": false,
+      "fresh_unseen_retest_passed": true,
+      "boundary_stress": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 131.97
+      },
+      "new_subprimitives_invented": [
+        {
+          "id": "inv_alg_g3_5e0967f0",
+          "domain": "algebraic",
+          "out_type": "list",
+          "origin_strategy": "subgoal_list_primitive_invention",
+          "program_hash": "5e0967f0b87f3c4b",
+          "program_sha256": "5e0967f0b87f3c4b9566c78930e1c03014e9d7cdb4ae74366f4af81debf46898",
+          "behavioral_sig": "9ce537d11a183271973d17fd",
+          "ast_size": 16,
+          "discovery_ops": 33,
+          "boundary_all_passed": true,
+          "mean_us_per_call": 79.68,
+          "program": {
+            "kind": "SEQ_SCAN",
+            "init": "const_0",
+            "step_ast": {
+              "op": "mod",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        "acc",
+                        "p"
+                      ]
+                    },
+                    "x"
+                  ]
+                },
+                97
+              ]
+            },
+            "emit": "vec",
+            "family_tag": "poly",
+            "step_tag": "horner_97"
+          }
+        }
+      ],
+      "program_hash": "4c3a8e18af6c3740"
+    },
+    {
+      "task_id": "alg_clipped_rec_sum",
+      "domain": "algebraic",
+      "tier": 4,
+      "was_previously_unreachable_by_human_and_ai_sg": false,
+      "solved_without_inventor": true,
+      "ops_without_inventor": 601,
+      "solved_with_inventor": true,
+      "ops_with_inventor": 233,
+      "unlocked_by_inventor": false,
+      "winning_strategy": "canonical_single_stage",
+      "false_positive": false,
+      "fresh_unseen_retest_passed": true,
+      "boundary_stress": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 81.65
+      },
+      "new_subprimitives_invented": [],
+      "program_hash": "37da0ff4066ec4b9"
+    },
+    {
+      "task_id": "grp_reachable_val_sum",
+      "domain": "graph",
+      "tier": 3,
+      "was_previously_unreachable_by_human_and_ai_sg": false,
+      "solved_without_inventor": true,
+      "ops_without_inventor": 19,
+      "solved_with_inventor": true,
+      "ops_with_inventor": 19,
+      "unlocked_by_inventor": false,
+      "winning_strategy": "cached_direct_combinator",
+      "false_positive": false,
+      "fresh_unseen_retest_passed": true,
+      "boundary_stress": {
+        "cases_total": 4,
+        "cases_passed": 4,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 245.21
+      },
+      "new_subprimitives_invented": [],
+      "program_hash": "9dd2aaafa2c983d0"
+    },
+    {
+      "task_id": "grp_dist_weighted_val",
+      "domain": "graph",
+      "tier": 3,
+      "was_previously_unreachable_by_human_and_ai_sg": false,
+      "solved_without_inventor": true,
+      "ops_without_inventor": 19,
+      "solved_with_inventor": true,
+      "ops_with_inventor": 19,
+      "unlocked_by_inventor": false,
+      "winning_strategy": "cached_direct_combinator",
+      "false_positive": false,
+      "fresh_unseen_retest_passed": true,
+      "boundary_stress": {
+        "cases_total": 4,
+        "cases_passed": 4,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 245.86
+      },
+      "new_subprimitives_invented": [],
+      "program_hash": "2f7f33e60c1db385"
+    },
+    {
+      "task_id": "grp_cc_span",
+      "domain": "graph",
+      "tier": 4,
+      "was_previously_unreachable_by_human_and_ai_sg": true,
+      "solved_without_inventor": false,
+      "ops_without_inventor": 64,
+      "solved_with_inventor": true,
+      "ops_with_inventor": 286,
+      "unlocked_by_inventor": true,
+      "winning_strategy": "semantic_decomposition",
+      "false_positive": false,
+      "fresh_unseen_retest_passed": true,
+      "boundary_stress": {
+        "cases_total": 4,
+        "cases_passed": 4,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 468.89
+      },
+      "new_subprimitives_invented": [
+        {
+          "id": "inv_gra_g3_d99312eb",
+          "domain": "graph",
+          "out_type": "list",
+          "origin_strategy": "semantic_decomposition_subprimitive",
+          "program_hash": "d99312eb76cf639f",
+          "program_sha256": "d99312eb76cf639f2e62a3935084d3edb0a882084132119c4263d5c4d0a349e1",
+          "behavioral_sig": "2cf4645674d0e394e76ea07e",
+          "ast_size": 6,
+          "discovery_ops": 222,
+          "boundary_all_passed": true,
+          "mean_us_per_call": 219.23,
+          "program": {
+            "kind": "FIXPOINT_ITER",
+            "init": "node_val",
+            "agg": "nbr_min",
+            "relax": "min_self_agg",
+            "emit": "vec"
+          }
+        }
+      ],
+      "program_hash": "a34951f0a7296a53"
+    },
+    {
+      "task_id": "grp_far_nodes_max",
+      "domain": "graph",
+      "tier": 4,
+      "was_previously_unreachable_by_human_and_ai_sg": false,
+      "solved_without_inventor": true,
+      "ops_without_inventor": 21,
+      "solved_with_inventor": true,
+      "ops_with_inventor": 21,
+      "unlocked_by_inventor": false,
+      "winning_strategy": "cached_direct_combinator",
+      "false_positive": false,
+      "fresh_unseen_retest_passed": true,
+      "boundary_stress": {
+        "cases_total": 4,
+        "cases_passed": 4,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 243.54
+      },
+      "new_subprimitives_invented": [],
+      "program_hash": "8dcfed99df1cfa87"
+    },
+    {
+      "task_id": "seq_window_k_max_sum",
+      "domain": "sequential",
+      "tier": 3,
+      "was_previously_unreachable_by_human_and_ai_sg": false,
+      "solved_without_inventor": true,
+      "ops_without_inventor": 199,
+      "solved_with_inventor": true,
+      "ops_with_inventor": 169,
+      "unlocked_by_inventor": false,
+      "winning_strategy": "canonical_single_stage",
+      "false_positive": false,
+      "fresh_unseen_retest_passed": true,
+      "boundary_stress": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 14.24
+      },
+      "new_subprimitives_invented": [],
+      "program_hash": "ce375304f49c4960"
+    },
+    {
+      "task_id": "seq_prefix_range_span",
+      "domain": "sequential",
+      "tier": 4,
+      "was_previously_unreachable_by_human_and_ai_sg": true,
+      "solved_without_inventor": false,
+      "ops_without_inventor": 475,
+      "solved_with_inventor": true,
+      "ops_with_inventor": 652,
+      "unlocked_by_inventor": true,
+      "winning_strategy": "semantic_decomposition",
+      "false_positive": false,
+      "fresh_unseen_retest_passed": true,
+      "boundary_stress": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 102.4
+      },
+      "new_subprimitives_invented": [
+        {
+          "id": "inv_seq_g3_920347c8",
+          "domain": "sequential",
+          "out_type": "list",
+          "origin_strategy": "semantic_decomposition_subprimitive",
+          "program_hash": "920347c835c6e607",
+          "program_sha256": "920347c835c6e6077a1951e9229fa7664f198f86edf6be668af4c3913ced422d",
+          "behavioral_sig": "4e2988c2e94ac1f523ac9ac2",
+          "ast_size": 10,
+          "discovery_ops": 177,
+          "boundary_all_passed": true,
+          "mean_us_per_call": 45.86,
+          "program": {
+            "kind": "SEQ_SCAN",
+            "init": "first_x",
+            "step_ast": {
+              "op": "min",
+              "args": [
+                "acc",
+                "x"
+              ]
+            },
+            "emit": "vec",
+            "family_tag": "accum",
+            "step_tag": "min"
+          }
+        }
+      ],
+      "program_hash": "07664926b3af49f2"
+    },
+    {
+      "task_id": "seq_longest_above_half_rmax",
+      "domain": "sequential",
+      "tier": 4,
+      "was_previously_unreachable_by_human_and_ai_sg": false,
+      "solved_without_inventor": true,
+      "ops_without_inventor": 512,
+      "solved_with_inventor": true,
+      "ops_with_inventor": 518,
+      "unlocked_by_inventor": false,
+      "winning_strategy": "cached_piped_stage2",
+      "false_positive": false,
+      "fresh_unseen_retest_passed": true,
+      "boundary_stress": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 113.76
+      },
+      "new_subprimitives_invented": [],
+      "program_hash": "69b17796b474d9f4"
+    },
+    {
+      "task_id": "dyn_ewma_residual_abs",
+      "domain": "dynamic",
+      "tier": 3,
+      "was_previously_unreachable_by_human_and_ai_sg": false,
+      "solved_without_inventor": true,
+      "ops_without_inventor": 20,
+      "solved_with_inventor": true,
+      "ops_with_inventor": 20,
+      "unlocked_by_inventor": false,
+      "winning_strategy": "cached_direct_combinator",
+      "false_positive": false,
+      "fresh_unseen_retest_passed": true,
+      "boundary_stress": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 139.17
+      },
+      "new_subprimitives_invented": [],
+      "program_hash": "f9577eb68aaad6be"
+    },
+    {
+      "task_id": "dyn_adaptive_cusum",
+      "domain": "dynamic",
+      "tier": 3,
+      "was_previously_unreachable_by_human_and_ai_sg": false,
+      "solved_without_inventor": false,
+      "ops_without_inventor": 489,
+      "solved_with_inventor": false,
+      "ops_with_inventor": 780,
+      "unlocked_by_inventor": false,
+      "winning_strategy": null,
+      "false_positive": false,
+      "fresh_unseen_retest_passed": false,
+      "boundary_stress": null,
+      "new_subprimitives_invented": [],
+      "program_hash": null
+    },
+    {
+      "task_id": "dyn_regime_switch_count",
+      "domain": "dynamic",
+      "tier": 4,
+      "was_previously_unreachable_by_human_and_ai_sg": false,
+      "solved_without_inventor": true,
+      "ops_without_inventor": 490,
+      "solved_with_inventor": true,
+      "ops_with_inventor": 352,
+      "unlocked_by_inventor": false,
+      "winning_strategy": "cached_piped_stage2",
+      "false_positive": false,
+      "fresh_unseen_retest_passed": true,
+      "boundary_stress": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 180.43
+      },
+      "new_subprimitives_invented": [],
+      "program_hash": "c42bd876a46ac53e"
+    },
+    {
+      "task_id": "dyn_shock_persistence_max",
+      "domain": "dynamic",
+      "tier": 4,
+      "was_previously_unreachable_by_human_and_ai_sg": true,
+      "solved_without_inventor": true,
+      "ops_without_inventor": 300,
+      "solved_with_inventor": true,
+      "ops_with_inventor": 509,
+      "unlocked_by_inventor": false,
+      "winning_strategy": "cached_piped_stage2",
+      "false_positive": false,
+      "fresh_unseen_retest_passed": true,
+      "boundary_stress": {
+        "cases_total": 5,
+        "cases_passed": 5,
+        "all_passed": true,
+        "failures": [],
+        "mean_us_per_call": 200.69
+      },
+      "new_subprimitives_invented": [],
+      "program_hash": "e72920cdb1407ff8"
+    }
+  ]
+}
