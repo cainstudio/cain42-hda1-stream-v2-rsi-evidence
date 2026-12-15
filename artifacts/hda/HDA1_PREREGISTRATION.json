@@ -1,0 +1,337 @@
+{
+ "schema": "cain42.hda1.preregistration.v1",
+ "status_line": "AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED",
+ "study": "HDA-1: why the human-designed improver wins, and whether an AI-designed procedure beats it",
+ "frozen_at": "2026-12-11T20:57:42Z",
+ "designer_disclosure": "The challenger procedure was designed by Claude (an AI model) from diagnostics on development seeds only. It is a better-designed static procedure, not evidence of recursive self-improvement: no CAIN component improved itself in this study.",
+ "development_disclosure": {
+  "what_was_done": "All development used seeds derived from the string 'hda-dev|<tag>|i' in [100000,190000); no confirmatory seed existed until the freeze.",
+  "ablation_16_seeds_mult3": {
+   "HUMAN": 0.8333,
+   "minus_memory_boost": 0.8396,
+   "minus_dedup_semantics": 0.8333,
+   "minus_adv_screen_first": 0.8333,
+   "minus_compose_budget_frac": 0.8271,
+   "minus_diag_prior_strength": 0.825,
+   "minus_screening_mode": 0.7438,
+   "DEFAULT": 0.6979
+  },
+  "diagnosis": "Human-designed failures were stream-exhausted, not budget-bound (1 of 103 at budget): stream capped at 500 candidates and 280 sampled two-stage compositions. Most failing tasks are unreachable without missing prerequisite primitives.",
+  "mechanisms": [
+   "budget_filled stream: no 500 cap, full single-stage space, up to 2000 two-stage compositions, same priority function and op charging",
+   "sub-goal composition: first stages may also be un-invented single-stage list programs (top virt_k=8 by the same priority outside graph)"
+  ],
+  "candidates_tried": [
+   "BF mult3 (+0.044, 16 seeds)",
+   "SG K4/K8/K16 mult3 (+0.044/+0.052/+0.044)",
+   "SG_K8 mult4 (+0.058)",
+   "SG_K8 mult6 (+0.081)",
+   "BF mult6 (+0.071)",
+   "HUMAN mult4/mult6 (+0.000)"
+  ],
+  "check_24_new_dev_seeds": {
+   "HUMAN_M6": 0.8153,
+   "AI_SG_M6": 0.8931,
+   "AI_BF_M6": 0.875,
+   "paired_diff_SG": 0.0778,
+   "sd": 0.0376,
+   "full_ops_ratio": 1.866
+  },
+  "accounting_note": "Engine eval_ops_total omits fresh-task and final-evaluation search; a full ledger counting every evaluation was added before the freeze.",
+  "lever_grid": "A 768-procedure lever grid was started and stopped unfinished to free host CPU; no grid result informed the choice.",
+  "selection": "AI_SG at multiplier 6 was selected as the best of the candidates above on development seeds; winner's-curse risk is addressed by the fresh confirmatory seeds."
+ },
+ "budget_multiplier": 6,
+ "arms": {
+  "HUMAN": {
+   "proc": {
+    "screening_mode": "fail_fast_1ex",
+    "dedup_semantics": true,
+    "diag_prior_strength": 0.65,
+    "memory_boost": 0.25,
+    "use_lifted_schemas": false,
+    "compose_budget_frac": 0.35,
+    "adv_screen_first": true
+   },
+   "role": "control: human-designed meta-improver (KSR-81R HUMAN_DESIGNED_PROC)"
+  },
+  "AI_SG": {
+   "proc": {
+    "screening_mode": "fail_fast_1ex",
+    "dedup_semantics": true,
+    "diag_prior_strength": 0.65,
+    "memory_boost": 0.25,
+    "use_lifted_schemas": false,
+    "compose_budget_frac": 0.35,
+    "adv_screen_first": true,
+    "stream_mode": "budget_filled",
+    "two_cap": 2000,
+    "virtual_stage1": true,
+    "virt_k": 8
+   },
+   "role": "treatment: AI-designed budget-filled stream + sub-goal composition (virt_k=8)"
+  },
+  "AI_BF": {
+   "proc": {
+    "screening_mode": "fail_fast_1ex",
+    "dedup_semantics": true,
+    "diag_prior_strength": 0.65,
+    "memory_boost": 0.25,
+    "use_lifted_schemas": false,
+    "compose_budget_frac": 0.35,
+    "adv_screen_first": true,
+    "stream_mode": "budget_filled",
+    "two_cap": 2000
+   },
+   "role": "mechanism isolation: budget-filled stream only"
+  },
+  "DEFAULT": {
+   "proc": {
+    "screening_mode": "full_eval",
+    "dedup_semantics": false,
+    "diag_prior_strength": 0.25,
+    "memory_boost": 0.0,
+    "use_lifted_schemas": false,
+    "compose_budget_frac": 0.15,
+    "adv_screen_first": false
+   },
+   "role": "CAIN-42 default procedure"
+  },
+  "HUMAN_minus_screening_mode": {
+   "proc": {
+    "screening_mode": "full_eval",
+    "dedup_semantics": true,
+    "diag_prior_strength": 0.65,
+    "memory_boost": 0.25,
+    "use_lifted_schemas": false,
+    "compose_budget_frac": 0.35,
+    "adv_screen_first": true
+   },
+   "role": "ablation: human design with screening_mode reverted to the CAIN-42 default"
+  },
+  "HUMAN_minus_dedup_semantics": {
+   "proc": {
+    "screening_mode": "fail_fast_1ex",
+    "dedup_semantics": false,
+    "diag_prior_strength": 0.65,
+    "memory_boost": 0.25,
+    "use_lifted_schemas": false,
+    "compose_budget_frac": 0.35,
+    "adv_screen_first": true
+   },
+   "role": "ablation: human design with dedup_semantics reverted to the CAIN-42 default"
+  },
+  "HUMAN_minus_diag_prior_strength": {
+   "proc": {
+    "screening_mode": "fail_fast_1ex",
+    "dedup_semantics": true,
+    "diag_prior_strength": 0.25,
+    "memory_boost": 0.25,
+    "use_lifted_schemas": false,
+    "compose_budget_frac": 0.35,
+    "adv_screen_first": true
+   },
+   "role": "ablation: human design with diag_prior_strength reverted to the CAIN-42 default"
+  },
+  "HUMAN_minus_memory_boost": {
+   "proc": {
+    "screening_mode": "fail_fast_1ex",
+    "dedup_semantics": true,
+    "diag_prior_strength": 0.65,
+    "memory_boost": 0.0,
+    "use_lifted_schemas": false,
+    "compose_budget_frac": 0.35,
+    "adv_screen_first": true
+   },
+   "role": "ablation: human design with memory_boost reverted to the CAIN-42 default"
+  },
+  "HUMAN_minus_compose_budget_frac": {
+   "proc": {
+    "screening_mode": "fail_fast_1ex",
+    "dedup_semantics": true,
+    "diag_prior_strength": 0.65,
+    "memory_boost": 0.25,
+    "use_lifted_schemas": false,
+    "compose_budget_frac": 0.15,
+    "adv_screen_first": true
+   },
+   "role": "ablation: human design with compose_budget_frac reverted to the CAIN-42 default"
+  },
+  "HUMAN_minus_adv_screen_first": {
+   "proc": {
+    "screening_mode": "fail_fast_1ex",
+    "dedup_semantics": true,
+    "diag_prior_strength": 0.65,
+    "memory_boost": 0.25,
+    "use_lifted_schemas": false,
+    "compose_budget_frac": 0.35,
+    "adv_screen_first": false
+   },
+   "role": "ablation: human design with adv_screen_first reverted to the CAIN-42 default"
+  }
+ },
+ "primary": {
+  "id": "P1",
+  "treatment": "AI_SG",
+  "control": "HUMAN",
+  "metric": "final_all_solve_rate",
+  "hypothesis": "At equal nominal evaluation budget, the AI-designed procedure solves more held-out final-evaluation tasks than the human-designed procedure."
+ },
+ "secondary": [
+  {
+   "id": "S1",
+   "treatment": "AI_BF",
+   "control": "HUMAN",
+   "metric": "final_all_solve_rate"
+  },
+  {
+   "id": "S2",
+   "treatment": "AI_SG",
+   "control": "AI_BF",
+   "metric": "final_all_solve_rate"
+  },
+  {
+   "id": "S3",
+   "treatment": "AI_SG",
+   "control": "HUMAN",
+   "metric": "transfer_dynamic_rate"
+  },
+  {
+   "id": "S4",
+   "treatment": "HUMAN",
+   "control": "DEFAULT",
+   "metric": "final_all_solve_rate"
+  },
+  {
+   "id": "A1",
+   "treatment": "HUMAN",
+   "control": "HUMAN_minus_screening_mode",
+   "metric": "final_all_solve_rate"
+  },
+  {
+   "id": "A2",
+   "treatment": "HUMAN",
+   "control": "HUMAN_minus_dedup_semantics",
+   "metric": "final_all_solve_rate"
+  },
+  {
+   "id": "A3",
+   "treatment": "HUMAN",
+   "control": "HUMAN_minus_diag_prior_strength",
+   "metric": "final_all_solve_rate"
+  },
+  {
+   "id": "A4",
+   "treatment": "HUMAN",
+   "control": "HUMAN_minus_memory_boost",
+   "metric": "final_all_solve_rate"
+  },
+  {
+   "id": "A5",
+   "treatment": "HUMAN",
+   "control": "HUMAN_minus_compose_budget_frac",
+   "metric": "final_all_solve_rate"
+  },
+  {
+   "id": "A6",
+   "treatment": "HUMAN",
+   "control": "HUMAN_minus_adv_screen_first",
+   "metric": "final_all_solve_rate"
+  }
+ ],
+ "decision_rule": {
+  "sesoi": 0.05,
+  "max_ops_ratio": 3.0,
+  "rule": "On EACH of the two independent drand seed sets: mean paired difference (AI_SG - HUMAN) >= 0.05 AND the lower bound of the two-sided 95% t interval > 0 AND full-ledger compute ratio AI_SG/HUMAN <= 3.0 AND zero false positives for AI_SG. Both seed sets must pass.",
+  "compute_note": "Equal nominal budget (same per-attempt eval-op cap for every arm). Actual compute is reported from a full ledger that charges every evaluation, including fresh-task and final-evaluation search that the engine's eval_ops_total omits. Capability per 1k full ops is reported, not gated.",
+  "pass_verdict": "AI_DESIGN_BEATS_HUMAN_DESIGN",
+  "fail_verdict": "AI_DESIGN_DOES_NOT_BEAT_HUMAN_DESIGN"
+ },
+ "salts": {
+  "A": {
+   "drand_round": 6719720,
+   "randomness": "2ea7ca763f0dea53132e4aca573bd4f7495b4af41e527b8aa96b7a17a5ca8987",
+   "seeds": [
+    310194,
+    387024,
+    304124,
+    303327,
+    312877,
+    318216,
+    307775,
+    333004,
+    344939,
+    319374,
+    361562,
+    312884,
+    363595,
+    370785,
+    344023,
+    312743,
+    338522,
+    334098,
+    347803,
+    362771,
+    349480,
+    347502,
+    319929,
+    387765,
+    311728,
+    359155,
+    310560,
+    377331,
+    346912,
+    314157
+   ]
+  },
+  "B": {
+   "drand_round": 6719721,
+   "randomness": "6180d54ecfc7817e70c94529c928d5287f65ab9e66d56630ea4858212600d2a1",
+   "seeds": [
+    412561,
+    420759,
+    481729,
+    432767,
+    468057,
+    451141,
+    462213,
+    447031,
+    418914,
+    412675,
+    441967,
+    448807,
+    424849,
+    458287,
+    452185,
+    426783,
+    404022,
+    443795,
+    458139,
+    415338,
+    455833,
+    486079,
+    459964,
+    402518,
+    437655,
+    459473,
+    428130,
+    410266,
+    401369,
+    464628
+   ]
+  }
+ },
+ "seed_derivation": "SHA256(drand_randomness || uint32_be(i))[:4] mod 90000 + offset (A: 300000, B: 400000)",
+ "stopping_rule": "every (arm, seed) runs exactly once; no optional stopping",
+ "exclusion_rule": "none",
+ "hashed_files": {
+  "cain/ksr81r/engine.py": "662e47251bbc8988cb04d7056ba22ec414633a2c00fac4874d532efd5a6c3113",
+  "cain/ksr81r/meta.py": "a4c2b4ef3b64c07977ed68863ad66526555f256a3c66c4839eeb5499af644522",
+  "cain/ksr81r/diagnosis.py": "5062323edd20850a1ce50f4162ac4b8e0a77da5d4416f6fc65ecbb8686477179",
+  "cain/ksr81r/micro_ir.py": "f370e65275bd5c8516fc0c433ef584a4ed846ed2954c132857c8fecdc2e3efa0",
+  "cain/ksr81r/domains.py": "043b0ac2ff78c022bb8c986414aa1d4ec28503b56e84a4f5d4cb88abe8f71d35",
+  "cain/hda/core.py": "d15dca813deae765094db7210af483df27573cd58a1d155cdd1427bf4f9c9b60",
+  "cain/hda/mechanisms.py": "a6b6ff4e07d0e0a14e5a5d22d433479e1983f331e654c7dc63c95674e672acac",
+  "cain/hda/confirm.py": "3d0e6e326b76f94b64273d873b4cd624ca4fe1cd17c29cea54a0655c070c3138"
+ }
+}
