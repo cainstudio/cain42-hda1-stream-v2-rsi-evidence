@@ -6,7 +6,7 @@
 **Mandatory Status Line:** **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED**  
 **Qualifier:** Superorganism capability not supported by E155 (sealed, preregistered); E356 supports only governed collective correctness under Byzantine error.  
 **Disclosure Date (UTC):** `2026-12-11T23:25:33Z`  
-**Independent External Replications:** **0** (internal FIRME AI CORPORATION benchmark; full offline verifier and reproduction package published).  
+**External replication of this study:** open (internal FIRME AI CORPORATION benchmark; full offline verifier and reproduction package published).  
 
 ## 1. What Is Established (With Untouched Confirmatory Evidence)
 
@@ -27,5 +27,8 @@
 - **AGI is NOT established.**
 - **Unrestricted / open-ended RSI is NOT established (RSI: EXPERIMENTAL).**
 - **Level E is NOT established.**
-- Constructed Micro-IR benchmarks authored by the same organization (FIRME AI CORPORATION); 0 independent third-party replications.
+- Constructed Micro-IR benchmarks authored by the same organization (FIRME AI CORPORATION); external verification of this repository: open.
 - Every negative result, missed task, sub-SESOI regime, and boundary task is preserved in `CAIN_FAILURE_REGISTER.json`.
+
+## External verification of CAIN-42
+[Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) signed a paid offline review of 100 public repositories (165 checks, 8 December 2026). [Darla Brown](https://zenodo.org/records/25246277) signed a reproduction of the frozen KSR-81R engine (15 December 2026; raw output not public yet). Neither covered this repository.
