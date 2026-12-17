@@ -1,6 +1,8 @@
 # CAIN-42 Public Research Disclosure — HDA-1, Autonomous Primitive Invention & Second-Order RSI Investigation
 
 > **Packaging correction, 15 December 2026.** The HDA-1 preregistration and its RFC-3161 timestamp were missing from this package and are now in `artifacts/hda/`, copied from [`cain-42-meta-evolution-2026-12-12`](https://github.com/cainstudio/cain-42-meta-evolution-2026-12-12/tree/main/artifacts_hda). The timestamp check now passes. The verifier moves from 15 of 16 to **16 of 17, so it still fails overall**: the last check needs eight frozen source files that are not in this package. Results are unchanged. [Details](https://github.com/cainstudio/cain42-agi-rsi-superorganism-evidence-2026-12-14/blob/main/corrections-2026-12-15/README.md#4-hda-1-timestamp-files)
+>
+> **Update, 17 December 2026.** The eight missing frozen source files are now in `cain/`. They were copied byte for byte from the public repository `cain-42-rsi-mission-2026-12-12`, and each matches the SHA-256 that the timestamped preregistration names. The verifier now passes **17 of 17**. Results are unchanged, and this is still internal verification, not outside replication. [Provenance and how to check](cain/PROVENANCE_2026-12-17.md)
 
 **Canonical Identity:** CAIN-42 (by FIRME AI CORPORATION) is an AGI–RSI superorganism — a governed collective intelligence running on a Byzantine trust fabric.  
 **Mandatory Status Line:** **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED**  
