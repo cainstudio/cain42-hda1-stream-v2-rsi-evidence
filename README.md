@@ -10,6 +10,17 @@
 **Disclosure Date (UTC):** `2026-12-11T23:25:33Z`  
 **External replication of this study:** open (internal FIRME AI CORPORATION benchmark; full offline verifier and reproduction package published).  
 
+## How to verify (offline, added 18 Dec 2026)
+
+```bash
+git clone https://github.com/cainstudio/cain42-hda1-stream-v2-rsi-evidence && cd cain42-hda1-stream-v2-rsi-evidence
+python3 -I VERIFY.py        # Python 3.10+, openssl; no network; last line: OVERALL: PASS (5/5)
+```
+
+It runs the package verifier with the right arguments (17 checks: frozen sources in `cain/`, timestamps, recomputed Stream V2 statistics, package list), checks `SHA256SUMS.txt`, and pins the exact bytes of both preregistrations and their RFC-3161 files. Integrity and recorded statistics only; it does not re-run the experiments.
+
+Do not run the package's own `verify_mission_offline.py` without its two arguments (`CAIN42_HDA1_RSI_MISSION_2026-12-11 .`), or `CAIN_REPRODUCTION_PACKAGE/reproduce.sh`: both default to `/root/cain-studio-platform`, a folder on CAIN's own server, and `reproduce.sh` calls paths that are not in this repository. Both files are hash-locked and kept unchanged.
+
 ## 1. What Is Established (With Untouched Confirmatory Evidence)
 
 1. **Frozen HDA-1 Confirmed & Uncontaminated:** All 8 frozen source files intact, Sectigo RFC 3161 timestamp verified, offline verifier PASS. At `MULT=6` (60 fresh drand seeds), `AI_SG` beat `HUMAN` by **+0.0756** (Salt A) and **+0.0589** (Salt B) with 0 FP — **however**, that win required **1.87×** actual full-ledger compute (lower efficiency per 1k ops than HUMAN). At `MULT=3` (20 fresh seeds), `AI_SG_M3 - HUMAN_M3 = +0.0317` (below the +0.05 SESOI).
